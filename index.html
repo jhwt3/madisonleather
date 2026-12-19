@@ -63,4 +63,7 @@ var c=document.getElementById('o-'+want);if(c){var m=document.querySelector('mai
 if(false)document.querySelectorAll('.card').forEach(function(x){if(x!==c)x.remove();});}
 document.querySelectorAll('a.buy').forEach(function(a){a.addEventListener('click',function(){
 fbq('track','InitiateCheckout',{content_name:a.dataset.offer,value:parseFloat(a.dataset.value),currency:'USD'});});});
+// ad-click visitors (fbclid or utm_content) tag checkouts client_reference_id=ad-<letter>; the tally counts only those
+(function(){try{if(q.get('fbclid')||q.get('utm_content'))localStorage.setItem('adsrc','ad-'+((q.get('utm_content')||'x').replace(/[^A-Za-z0-9]/g,'').slice(0,8)||'x'));
+var s=localStorage.getItem('adsrc');if(s)document.querySelectorAll('a.buy').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+'client_reference_id='+s;});}catch(e){}})();
 </script></body></html>
