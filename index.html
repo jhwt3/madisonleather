@@ -139,7 +139,8 @@ body.cart-open .ov{opacity:1;pointer-events:auto}body.cart-open .dr{transform:no
 .ft .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}.ft .row b{font-size:17px}
 .ft .sm{font-size:12px;color:#777;margin-bottom:12px}.ft .grt{font-size:12px;color:#555;text-align:center;margin-top:10px}
 .ft .btn{background:#111;color:#fff}
-@media(min-width:700px){.gal{width:100%;margin-left:0}}
+@media(min-width:700px){.gal{width:100%;margin-left:0}body main{max-width:680px}}
+
 h2#reviews{font:700 26px/1.1 'Oswald',sans-serif;text-transform:uppercase;text-align:left;margin:56px 0 16px}h2#reviews:after{display:none}
 .rev{text-align:left;border:1px solid #ececec;border-radius:6px;padding:14px 16px;margin:0 0 12px}
 .rev .rt{font:400 14.5px/1.6 'Inter',sans-serif;color:#222;margin:6px 0 4px}.rev .rn{text-align:left;margin:0}
@@ -164,7 +165,17 @@ body:not(.pp) .bagb{position:absolute}
 .oop{font:400 14.5px/1.6 'Inter',sans-serif;color:#333;padding-left:18px;margin:16px 0 20px}.oop li{margin-bottom:6px}
 .oneoff .bn{margin-top:4px}.oneoff .szn{margin-bottom:60px}
 .gp{font:400 15px 'Inter',sans-serif}.gmo{font:500 12px/1.3 'Inter',sans-serif;color:#777;margin-top:3px}.gp s{color:#999;margin-left:4px}
-</style></head><body>
+/* Trey Dec 20: phone look unchanged; wide screens get a real layout */
+@media(min-width:900px){
+body main{max-width:1120px;padding-left:32px;padding-right:32px}
+#shop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:24px}
+.pmed{position:sticky;top:56px}.pinf .pt{margin-top:4px}.oneoff .szn{margin-bottom:0}
+h2#reviews,.rev{max-width:760px;margin-left:auto;margin-right:auto}h2#reviews{margin-top:80px}
+.grid{grid-template-columns:repeat(4,1fr);gap:28px 22px}.gc.wide{grid-column:auto}
+.gc.wide .gi img{aspect-ratio:1/1;object-fit:contain;background:#fff}.gc.wide .gn{font:600 15px/1.25 'Inter',sans-serif;text-transform:none}
+#catalog h2.ch{font-size:40px;margin-top:40px}
+.hero h1{font-size:clamp(112px,10vw,150px)}
+}</style></head><body>
 <header style="background:#e10600;position:sticky;top:0;z-index:35">Christmas sale · 25% off thru Dec 25</header><section class="hero">
 <div class="wm2">MADISON LEATHER</div>
 <h1>Simple.<br>American.<br><span>Quality.</span></h1>
