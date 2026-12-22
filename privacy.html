@@ -291,7 +291,7 @@ var d=+localStorage.getItem('ppdis')||0;return Date.now()-d>3*864e5;}catch(e){re
 window.ppClose=function(){document.getElementById('pp').style.display='none';try{if(!localStorage.getItem('mlpromo'))localStorage.setItem('ppdis',Date.now());}catch(e){}};
 window.ppGo=function(ev){ev.preventDefault();var em=document.getElementById('ppe').value.trim(),b=document.getElementById('ppbtn');b.disabled=true;b.textContent='One sec...';
 fetch('https://a.klaviyo.com/client/subscriptions?company_id=XYvaqi',{method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},
-body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'Site popup $40',profile:{data:{type:'profile',attributes:{email:em,subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}}}}}},relationships:{list:{data:{type:'list',id:'WpNt7M'}}}}})})
+body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'Site popup $40',profile:{data:{type:'profile',attributes:{email:em}}}},relationships:{list:{data:{type:'list',id:'WpNt7M'}}}}})})
 .then(function(r){if(!r.ok)throw 0;try{localStorage.setItem('mlpromo','MADISON40');}catch(e){}
 try{fbq('track','Lead',{content_name:'popup40'});}catch(e){}
 document.getElementById('pp1').style.display='none';document.getElementById('pp2').style.display='block';
