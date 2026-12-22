@@ -283,10 +283,10 @@ render();if(location.hash=='#cart'){if(!total())add("brown");render();open();}
 <script>
 (function(){
 var LIVE=new Date('2026-12-22T00:00:00-05:00'),q=new URLSearchParams(location.search),force=q.get('popup')==='1';
-try{if(q.get('promo')==='1')localStorage.setItem('mlpromo','MADISON40');if(q.get('popup')==='reset'){localStorage.removeItem('mlpromo');localStorage.removeItem('ppdis');}}catch(e){}
+try{if(q.get('promo')==='1')localStorage.setItem('mlpromo','MADISON40');if(q.get('popup')==='reset'){localStorage.removeItem('mlpromo');localStorage.removeItem('ppdis');sessionStorage.removeItem('ppseen');}}catch(e){}
 function ok(){try{if(force)return true;if(new Date()<LIVE)return false;if(localStorage.getItem('mlpromo'))return false;
-var d=+localStorage.getItem('ppdis')||0;return Date.now()-d>3*864e5;}catch(e){return false;}}
-window.ppClose=function(){document.getElementById('pp').style.display='none';try{if(!localStorage.getItem('mlpromo'))localStorage.setItem('ppdis',Date.now());}catch(e){}};
+return !sessionStorage.getItem('ppseen');}catch(e){return false;}}
+window.ppClose=function(){document.getElementById('pp').style.display='none';try{}catch(e){}};
 window.ppGo=function(ev){ev.preventDefault();var em=document.getElementById('ppe').value.trim(),b=document.getElementById('ppbtn');b.disabled=true;b.textContent='One sec...';
 fetch('https://a.klaviyo.com/client/subscriptions?company_id=XYvaqi',{method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},
 body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'Site popup $40',profile:{data:{type:'profile',attributes:{email:em}}}},relationships:{list:{data:{type:'list',id:'WpNt7M'}}}}})})
@@ -298,7 +298,7 @@ document.getElementById('pp1').style.display='none';document.getElementById('pp2
 // any Stripe checkout link clicked after signup gets the code, even if it was built before
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');var pc;try{pc=localStorage.getItem('mlpromo');}catch(x){}
 if(a&&pc&&a.href.indexOf('prefilled_promo_code')<0)a.href+=(a.href.indexOf('?')<0?'?':'&')+'prefilled_promo_code='+encodeURIComponent(pc);},true);
-if(ok())setTimeout(function(){document.getElementById('pp').style.display='flex';},force?300:4000);
+if(ok())setTimeout(function(){document.getElementById('pp').style.display='flex';try{sessionStorage.setItem('ppseen','1');}catch(e){}},force?300:4000);
 })();
 </script>
 </body></html>
