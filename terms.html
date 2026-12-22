@@ -202,7 +202,7 @@ var D={"both": {"label": "The Pair", "title": "The Pair: Mocha + Black", "tag": 
 var COL=ORDER.filter(function(x){return x!=PAIR;});
 try{var sv=JSON.parse(localStorage.getItem('mlcart2')||'{}');COL.forEach(function(x){cart[x]=Math.max(0,Math.min(MAX,sv[x]|0));});}catch(e){}
 var q=new URLSearchParams(location.search);if(D[q.get('v')])cur=q.get('v');else if(D[q.get('offer')])cur=q.get('offer');
-function ref(u){try{var s=localStorage.getItem('adsrc');if(s)return u+(u.indexOf('?')<0?'?':'&')+'client_reference_id='+s;}catch(e){}return u;}
+function ref(u){try{var s=localStorage.getItem('adsrc');if(s)u+=(u.indexOf('?')<0?'?':'&')+'client_reference_id='+s;var pc=localStorage.getItem('mlpromo');if(pc)u+=(u.indexOf('?')<0?'?':'&')+'prefilled_promo_code='+encodeURIComponent(pc);}catch(e){}return u;}
 function $(i){return document.getElementById(i);}
 function m(x){return '$'+x;}
 function n(x){return cart[x]|0;}
@@ -246,4 +246,61 @@ if($('gtrack')){
  var sz=document.querySelector('.szn a');if(sz)sz.onclick=function(){var d=$('acc-sizing');if(d)d.open=true;};
  pick(cur,1);}
 render();if(location.hash=='#cart'){if(!total())add("brown");render();open();}
-})();</script></body></html>
+})();</script><!-- Email pop-up: $40 off first order (Trey Dec 22, option A). Goes live Dec 26 (after the Christmas sale); preview with ?popup=1.
+Signups go to Klaviyo list WpNt7M ("Popup $40 off") via the public client API. The code is saved in localStorage
+(mlpromo) and shop_layout.ref() adds prefilled_promo_code to every checkout link. -->
+<div id="pp" role="dialog" aria-modal="true" aria-labelledby="pph" style="display:none">
+<div class="ppb">
+<button class="ppx" aria-label="Close" onclick="ppClose()">&times;</button>
+<div class="ppk">MADISON LEATHER</div>
+<div id="pp1">
+<h2 id="pph">$40 off<br>your first belt.</h2>
+<p class="pps">Give us your email and take $40 off. Mocha drops to <b>$59</b>.</p>
+<form onsubmit="return ppGo(event)">
+<input id="ppe" type="email" required placeholder="Your email" autocomplete="email" aria-label="Email">
+<button id="ppbtn" type="submit">Get my $40 off</button>
+</form>
+<p id="pperr" class="ppf" style="display:none;color:#b00">Something went wrong. Please try again.</p>
+<a href="#" class="ppn" onclick="ppClose();return false">No thanks, I'll pay full price</a>
+<p class="ppf">One per customer. Unsubscribe anytime.</p>
+</div>
+<div id="pp2" style="display:none">
+<h2>You're in.</h2>
+<p class="pps">Your $40 off is applied at checkout automatically. Your code is <b>MADISON40</b>, and we've emailed it to you.</p>
+<button onclick="ppClose()">Shop now</button>
+</div>
+</div></div>
+<style>
+#pp{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.ppb{position:relative;background:#fff;color:#111;max-width:380px;width:100%;padding:34px 26px 22px;text-align:center;font-family:'Inter',-apple-system,sans-serif}
+.ppx{position:absolute;top:6px;right:10px;background:none;border:0;font-size:28px;line-height:1;color:#888;cursor:pointer;padding:6px}
+.ppk{font:500 11px/1 'Inter',sans-serif;letter-spacing:.32em;color:#888;margin-bottom:16px}
+.ppb h2{font:600 34px/1.05 'Oswald',sans-serif;text-transform:uppercase;margin:0 0 12px;letter-spacing:.02em}
+.pps{font-size:16px;line-height:1.45;margin:0 0 18px;font-weight:300}
+.ppb input{width:100%;box-sizing:border-box;border:1px solid #111;padding:14px;font-size:16px;margin:0 0 10px;border-radius:0}
+.ppb button[type=submit],#pp2 button{width:100%;background:#111;color:#fff;border:0;padding:15px;font:500 14px 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.ppn{display:block;margin:14px 0 6px;font-size:13px;color:#888}
+.ppf{font-size:11px;color:#999;margin:6px 0 0}
+</style>
+<script>
+(function(){
+var LIVE=new Date('2026-12-26T00:00:00-05:00'),q=new URLSearchParams(location.search),force=q.get('popup')==='1';
+try{if(q.get('promo')==='1')localStorage.setItem('mlpromo','MADISON40');}catch(e){}
+function ok(){try{if(force)return true;if(new Date()<LIVE)return false;if(localStorage.getItem('mlpromo'))return false;
+var d=+localStorage.getItem('ppdis')||0;return Date.now()-d>3*864e5;}catch(e){return false;}}
+window.ppClose=function(){document.getElementById('pp').style.display='none';try{if(!localStorage.getItem('mlpromo'))localStorage.setItem('ppdis',Date.now());}catch(e){}};
+window.ppGo=function(ev){ev.preventDefault();var em=document.getElementById('ppe').value.trim(),b=document.getElementById('ppbtn');b.disabled=true;b.textContent='One sec...';
+fetch('https://a.klaviyo.com/client/subscriptions?company_id=XYvaqi',{method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},
+body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'Site popup $40',profile:{data:{type:'profile',attributes:{email:em,subscriptions:{email:{marketing:{consent:'SUBSCRIBED'}}}}}}},relationships:{list:{data:{type:'list',id:'WpNt7M'}}}}})})
+.then(function(r){if(!r.ok)throw 0;try{localStorage.setItem('mlpromo','MADISON40');}catch(e){}
+try{fbq('track','Lead',{content_name:'popup40'});}catch(e){}
+document.getElementById('pp1').style.display='none';document.getElementById('pp2').style.display='block';
+})
+.catch(function(){b.disabled=false;b.textContent='Get my $40 off';document.getElementById('pperr').style.display='block';});return false;};
+// any Stripe checkout link clicked after signup gets the code, even if it was built before
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');var pc;try{pc=localStorage.getItem('mlpromo');}catch(x){}
+if(a&&pc&&a.href.indexOf('prefilled_promo_code')<0)a.href+=(a.href.indexOf('?')<0?'?':'&')+'prefilled_promo_code='+encodeURIComponent(pc);},true);
+if(ok())setTimeout(function(){document.getElementById('pp').style.display='flex';},force?300:4000);
+})();
+</script>
+</body></html>
