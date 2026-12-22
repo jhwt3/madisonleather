@@ -5,7 +5,7 @@
 fbq('init', '1325281936449062');
 fbq('track', 'PageView');
 (function(){var q=new URLSearchParams(location.search),v={"both": 195, "brown": 99, "black": 135, "b0k2": 270, "b0k3": 405, "b0k4": 540, "b1k2": 330, "b1k3": 465, "b1k4": 600, "b2k0": 198, "b2k1": 294, "b2k2": 390, "b2k3": 525, "b2k4": 660, "b3k0": 297, "b3k1": 393, "b3k2": 489, "b3k3": 585, "b3k4": 720, "b4k0": 396, "b4k1": 492, "b4k2": 588, "b4k3": 684, "b4k4": 780, "oneoff": 329},o=q.get('offer'),sid=q.get('session_id')||'',k='purchase_'+sid;
-if(!sid||!localStorage.getItem(k)){fbq('track','Purchase',{content_name:o,value:v[o]||0,currency:'USD'},sid?{eventID:sid}:{});if(sid)localStorage.setItem(k,'1');}})();
+if(!sid||!localStorage.getItem(k)){var pc=localStorage.getItem('mlpromo');fbq('track','Purchase',{content_name:o,value:Math.max(0,(v[o]||0)-(pc?40:0)),currency:'USD'},sid?{eventID:sid}:{});if(sid)localStorage.setItem(k,'1');if(pc){localStorage.removeItem('mlpromo');localStorage.setItem('mlused','1');}}})();
 </script>
 <style>body{margin:0;font-family:Georgia,serif;background:#ffffff;color:#111111;text-align:center}
 main{max-width:520px;margin:0 auto;padding:60px 20px}h1{font-size:30px}p{font:17px/1.5 -apple-system,system-ui,sans-serif;opacity:.8}.bname{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Cormorant+Garamond:wght@400;500&family=Inter:wght@100;300;400;500&family=Roboto+Mono:wght@500&family=Share+Tech+Mono&display=swap" rel="stylesheet">

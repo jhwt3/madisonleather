@@ -283,8 +283,8 @@ render();if(location.hash=='#cart'){if(!total())add("brown");render();open();}
 <script>
 (function(){
 var LIVE=new Date('2026-12-22T00:00:00-05:00'),q=new URLSearchParams(location.search),force=q.get('popup')==='1';
-try{if(q.get('promo')==='1')localStorage.setItem('mlpromo','MADISON40');if(q.get('popup')==='reset'){localStorage.removeItem('mlpromo');localStorage.removeItem('ppdis');sessionStorage.removeItem('ppseen');}}catch(e){}
-function ok(){try{if(force)return true;if(new Date()<LIVE)return false;if(localStorage.getItem('mlpromo'))return false;
+try{if(q.get('promo')==='1')localStorage.setItem('mlpromo','MADISON40');if(q.get('popup')==='reset'){localStorage.removeItem('mlpromo');localStorage.removeItem('ppdis');localStorage.removeItem('mlused');sessionStorage.removeItem('ppseen');}}catch(e){}
+function ok(){try{if(force)return true;if(new Date()<LIVE)return false;if(localStorage.getItem('mlpromo')||localStorage.getItem('mlused'))return false;
 return !sessionStorage.getItem('ppseen');}catch(e){return false;}}
 window.ppClose=function(){document.getElementById('pp').style.display='none';try{}catch(e){}};
 window.ppGo=function(ev){ev.preventDefault();var em=document.getElementById('ppe').value.trim(),b=document.getElementById('ppbtn');b.disabled=true;b.textContent='One sec...';
