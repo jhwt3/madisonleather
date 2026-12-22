@@ -282,7 +282,7 @@ render();if(location.hash=='#cart'){if(!total())add("brown");render();open();}
 </style>
 <script>
 (function(){
-var LIVE=new Date('2026-12-26T00:00:00-05:00'),q=new URLSearchParams(location.search),force=q.get('popup')==='1';
+var LIVE=new Date('2026-12-22T00:00:00-05:00'),q=new URLSearchParams(location.search),force=q.get('popup')==='1';
 try{if(q.get('promo')==='1')localStorage.setItem('mlpromo','MADISON40');}catch(e){}
 function ok(){try{if(force)return true;if(new Date()<LIVE)return false;if(localStorage.getItem('mlpromo'))return false;
 var d=+localStorage.getItem('ppdis')||0;return Date.now()-d>3*864e5;}catch(e){return false;}}
