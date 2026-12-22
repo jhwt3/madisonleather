@@ -132,7 +132,7 @@ body.cart-open .ov{opacity:1;pointer-events:auto}body.cart-open .dr{transform:no
 .it{display:flex;gap:12px;padding:14px 16px;border-top:1px solid #eee}.it img{width:72px;height:72px;object-fit:cover;background:#f6f6f6;margin:0;max-width:none}
 .it .nm{font-weight:600;font-size:14px}.it .mt{font-size:12.5px;color:#666;margin-top:2px}.qty{display:inline-flex;align-items:center;border:1px solid #ccc;border-radius:4px;margin-top:8px}.qty button{background:none;border:0;width:32px;height:30px;font-size:16px;cursor:pointer;color:#111}.qty button:disabled{color:#ccc}.qty span{min-width:22px;text-align:center;font-size:14px}
 .it .rm{background:none;border:0;padding:0;margin-top:6px;font-size:12px;color:#666;text-decoration:underline;cursor:pointer}
-.it .p{margin-left:auto;font-weight:600;font-size:14px;white-space:nowrap}
+.it .p{margin-left:auto;font-weight:600;font-size:14px;white-space:nowrap}.it .p s{color:#999;font-weight:400;margin-right:4px}
 .disc{display:flex;justify-content:space-between;padding:10px 16px;border-top:1px solid #eee;font-size:13px;color:#16a34a;font-weight:600}
 .up{margin:10px 16px;border:2px dashed var(--y,#f2c230);background:#fffbea;border-radius:6px;padding:12px;display:flex;gap:10px;align-items:center}
 .up img{width:56px;height:56px;object-fit:cover;background:#fff;margin:0;max-width:none}.up .t{font-size:13px;line-height:1.35}.up .t b{display:block;font-size:14px}.up .t s{color:#999}.up .t em{color:#c8102e;font-style:normal;font-weight:600}
@@ -215,15 +215,16 @@ function n(x){return cart[x]|0;}
 function key(){return COL.map(n).join('-');}
 function total(){return COL.reduce(function(t,x){return t+n(x);},0);}
 function render(){try{localStorage.setItem('mlcart2',JSON.stringify(cart));}catch(e){}
- var h='',t=total(),pairs=Math.min.apply(null,COL.map(n)),save=D[PAIR].bc-D[PAIR].price,o=t?L[key()]:null;
- COL.forEach(function(x){if(!n(x))return;var d=D[x];h+='<div class="it"><img src="'+d.img+'" alt=""><div><div class="nm">'+d.title+'</div><div class="mt">'+(t>1?'Enter each belt&rsquo;s size at checkout':'Pick your size at checkout')+'</div><div class="qty"><button type="button" data-q="'+x+'" data-d="-1" aria-label="Less">&minus;</button><span>'+n(x)+'</span><button type="button" data-q="'+x+'" data-d="1" aria-label="More"'+(n(x)>=MAX?' disabled':'')+'>+</button></div></div><div class="p">'+m(d.price*n(x))+'</div></div>';});
- if(pairs)h+='<div class="disc"><span>Pair discount'+(pairs>1?' &times;'+pairs:'')+'</span><span>&minus;'+m(save*pairs)+'</span></div>';
+ var h='',t=total(),pairs=Math.min.apply(null,COL.map(n)),P=D[PAIR],pc=P.compare||P.bc,o=t?L[key()]:null;
+ function li(k,d,q,plus){h+='<div class="it"><img src="'+d.img+'" alt=""><div><div class="nm">'+d.title+'</div><div class="mt">'+(t>1?'Enter each belt&rsquo;s size at checkout':'Pick your size at checkout')+'</div><div class="qty"><button type="button" data-q="'+k+'" data-d="-1" aria-label="Less">&minus;</button><span>'+q+'</span><button type="button" data-q="'+k+'" data-d="1" aria-label="More"'+(plus?'':' disabled')+'>+</button></div></div><div class="p">'+(d.compare?'<s>'+m(d.compare*q)+'</s> ':'')+m(d.price*q)+'</div></div>';}
+ if(pairs)li(PAIR,P,pairs,COL.every(function(x){return n(x)<MAX;}));
+ COL.forEach(function(x){var q=n(x)-pairs;if(q>0)li(x,D[x],q,n(x)<MAX);});
  var lo=COL.filter(function(x){return n(x)<Math.max.apply(null,COL.map(n));})[0];
- if(t&&lo&&n(lo)<MAX){var d=D[lo];h+='<div class="up"><img src="'+d.img+'" alt=""><div class="t"><b>Add '+d.label+'</b>Make it a pair: <em>'+m(D[PAIR].price)+'</em> <s>'+m(D[PAIR].bc)+'</s><br>Save '+m(save)+'</div><button type="button" data-add="'+lo+'">+ Add</button></div>';}
+ if(t&&lo&&n(lo)<MAX){var d=D[lo];h+='<div class="up"><img src="'+d.img+'" alt=""><div class="t"><b>Add '+d.label+'</b>Make it a pair: <em>'+m(P.price)+'</em> <s>'+m(pc)+'</s><br>Save '+m(pc-P.price)+'</div><button type="button" data-add="'+lo+'">+ Add</button></div>';}
  if(!t)h='<div class="empty">Your cart is empty.</div>';
  $('citems').innerHTML=h;$('ctitle').textContent='Your cart ('+t+')';$('bagn').textContent=t;$('bagn').hidden=!t;
  $('csub').textContent=o?m(o.price)+'.00':'$0.00';var ck=$('ck');ck.style.opacity=o?1:.4;ck.href=o?ref(o.url):'#';ck.dataset.offer=o?o.id:'';ck.dataset.value=o?o.price:0;
- [].forEach.call($('citems').querySelectorAll('[data-q]'),function(b){b.onclick=function(){var x=b.dataset.q;cart[x]=Math.max(0,Math.min(MAX,n(x)+(+b.dataset.d)));render();};});
+ [].forEach.call($('citems').querySelectorAll('[data-q]'),function(b){b.onclick=function(){var x=b.dataset.q;(x==PAIR?COL:[x]).forEach(function(y){cart[y]=Math.max(0,Math.min(MAX,n(y)+(+b.dataset.d)));});render();};});
  [].forEach.call($('citems').querySelectorAll('[data-add]'),function(b){b.onclick=function(){add(b.dataset.add);};});}
 function add(v){(v==PAIR?COL:[v]).forEach(function(x){cart[x]=Math.min(MAX,n(x)+1);});fbq('track','AddToCart',{content_name:v,value:D[v].price,currency:'USD'});render();}
 function open(){document.body.classList.add('cart-open');}function close(){document.body.classList.remove('cart-open');}
@@ -261,7 +262,7 @@ Signups go to Klaviyo list WpNt7M ("Popup $40 off") via the public client API. T
 <div class="ppk">MADISON LEATHER</div>
 <div id="pp1">
 <h2 id="pph">$40 off<br>your first belt.</h2>
-<p class="pps">Give us your email and take $40 off. Mocha drops to <b>$59</b>.</p>
+<p class="pps">Give us your email and take $40 off. Mocha drops from <s>$99</s> to <b>$59</b>.</p>
 <form onsubmit="return ppGo(event)">
 <input id="ppe" type="email" required placeholder="Your email" autocomplete="email" aria-label="Email">
 <button id="ppbtn" type="submit">Get my $40 off</button>
