@@ -139,7 +139,7 @@ body.cart-open .ov{opacity:1;pointer-events:auto}body.cart-open .dr{transform:no
 .up button{margin-left:auto;background:#111;color:#fff;border:0;font:600 13px 'Inter',sans-serif;padding:10px 12px;border-radius:4px;white-space:nowrap;cursor:pointer}
 .empty{padding:30px 16px;text-align:center;color:#666;font-size:14px}
 .ft{margin-top:auto;border-top:1px solid #eee;padding:16px}
-.ft .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}.ft .row b{font-size:17px}
+.ft .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}.ft .row b{font-size:17px}.ft .row[hidden]{display:none}#cpro{color:#1a7f37}#cpro b{color:#1a7f37}#ctot s{color:#999;font-weight:400;font-size:14px;margin-right:4px}
 .ft .sm{font-size:12px;color:#777;margin-bottom:12px}.ft .grt{font-size:12px;color:#555;text-align:center;margin-top:10px}
 .ft .btn{background:#111;color:#fff}
 @media(min-width:700px){.gal{width:100%;margin-left:0}body main{max-width:680px}}
@@ -205,7 +205,7 @@ h2#reviews,.rev{max-width:760px;margin-left:auto;margin-right:auto}h2#reviews{ma
 <aside class="dr" id="dr" aria-label="Cart"><div class="top"><span id="ctitle">Your cart</span><button type="button" class="x" id="cx" aria-label="Close cart">&#10005;</button></div>
 <div class="fs">You've got <b>free shipping</b><div class="bar"></div></div>
 <div class="items" id="citems"></div>
-<div class="ft"><div class="row"><span>Subtotal</span><b id="csub"></b></div><div class="sm">Free shipping.</div>
+<div class="ft"><div class="row"><span>Subtotal</span><b id="csub"></b></div><div class="row" id="cpro" hidden><span id="cpron"></span><b id="cprov"></b></div><div class="row" id="ctot" hidden><span>Total</span><b id="ctotv"></b></div><div class="sm">Free shipping.</div>
 <a class="btn" id="ck" href="#">Checkout</a><div class="pay"><span>Apple Pay</span><span>Google Pay</span><span>Visa</span><span>MC</span><span>Amex</span></div><div class="grt">Free 30-day returns · Lifetime guarantee</div></div></aside>
 <script>
 // ?offer=<id> moves that offer's card to the top; otherwise default_offer goes first
@@ -237,7 +237,7 @@ function render(){try{localStorage.setItem('mlcart2',JSON.stringify(cart));}catc
  if(t&&lo&&n(lo)<MAX){var d=D[lo];h+='<div class="up"><img src="'+d.img+'" alt=""><div class="t"><b>Add '+d.label+'</b>Make it a pair: <em>'+m(P.price)+'</em> <s>'+m(pc)+'</s><br>Save '+m(pc-P.price)+'</div><button type="button" data-add="'+lo+'">+ Add</button></div>';}
  if(!t)h='<div class="empty">Your cart is empty.</div>';
  $('citems').innerHTML=h;$('ctitle').textContent='Your cart ('+t+')';$('bagn').textContent=t;$('bagn').hidden=!t;
- $('csub').textContent=o?m(o.price)+'.00':'$0.00';var ck=$('ck');ck.style.opacity=o?1:.4;ck.href=o?ref(o.url):'#';ck.dataset.offer=o?o.id:'';ck.dataset.value=o?o.price:0;
+ $('csub').textContent=o?m(o.price)+'.00':'$0.00';var pcd=null;try{pcd=localStorage.getItem('mlpromo');}catch(e){}var off=(pcd&&o)?Math.min(40,o.price):0;$('cpro').hidden=$('ctot').hidden=!off;if(off){$('cpron').textContent='Code '+pcd+' applied';$('cprov').textContent='-'+m(off)+'.00';$('ctotv').innerHTML='<s>'+m(o.price)+'.00</s> '+m(o.price-off)+'.00';}var ck=$('ck');ck.style.opacity=o?1:.4;ck.href=o?ref(o.url):'#';ck.dataset.offer=o?o.id:'';ck.dataset.value=o?o.price:0;
  [].forEach.call($('citems').querySelectorAll('[data-q]'),function(b){b.onclick=function(){var x=b.dataset.q;(x==PAIR?COL:[x]).forEach(function(y){cart[y]=Math.max(0,Math.min(MAX,n(y)+(+b.dataset.d)));});render();};});
  [].forEach.call($('citems').querySelectorAll('[data-add]'),function(b){b.onclick=function(){add(b.dataset.add);};});}
 function add(v){(v==PAIR?COL:[v]).forEach(function(x){cart[x]=Math.min(MAX,n(x)+1);});fbq('track','AddToCart',{content_name:v,value:D[v].price,currency:'USD'});render();}
