@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Madison Leather | Checkout</title>
+<script>
+// Meta Shops checkout URL: ?products=ml-brown-M%3A1,ml-black-L%3A2  -> send buyer to that belt's page
+(function(){var p=new URLSearchParams(location.search).get('products')||'';var first=decodeURIComponent(p).split(',')[0]||'';var m=first.match(/ml-(both|brown|black)/);var u='product.html'+(m?'?v='+m[1]:'');var keep=['utm_source','utm_medium','utm_campaign','utm_content','fbclid','cart_origin'];var q=new URLSearchParams(location.search),o=[];keep.forEach(function(k){if(q.get(k))o.push(k+'='+encodeURIComponent(q.get(k)))});if(o.length)u+=(u.indexOf('?')>0?'&':'?')+o.join('&');location.replace(u);})();
+</script></head><body><p><a href="product.html">Continue to Madison Leather</a></p></body></html>
