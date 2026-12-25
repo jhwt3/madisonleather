@@ -1,5 +1,9 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Madison Leather | Checkout</title>
 <script>
-// Meta Shops checkout URL: ?products=ml-brown-M%3A1,ml-black-L%3A2  -> send buyer to that belt's page
-(function(){var p=new URLSearchParams(location.search).get('products')||'';var first=decodeURIComponent(p).split(',')[0]||'';var c=new URLSearchParams(location.search).get('coupon');if(c&&/^MADISON40$/i.test(c)&&!localStorage.getItem('mlused'))localStorage.setItem('mlpromo','MADISON40');var m=first.match(/ml-(both|brown|black)/);var u='product.html'+(m?'?v='+m[1]:'');var keep=['utm_source','utm_medium','utm_campaign','utm_content','fbclid','cart_origin'];var q=new URLSearchParams(location.search),o=[];keep.forEach(function(k){if(q.get(k))o.push(k+'='+encodeURIComponent(q.get(k)))});if(o.length)u+=(u.indexOf('?')>0?'&':'?')+o.join('&');location.replace(u);})();
-</script></head><body><p><a href="product.html">Continue to Madison Leather</a></p></body></html>
+// Meta Shops checkout URL: ?products=ml-brown-M%3A1,ml-both-L%3A2&coupon=CODE
+// Fills the site cart (localStorage mlcart2: {brown,black}; the Pair = one of each), keeps the coupon, opens the cart.
+(function(){var q=new URLSearchParams(location.search),MAX=4,c={brown:0,black:0},first='';
+(q.get('products')||'').split(',').forEach(function(e){var a=e.split(':'),m=(a[0]||'').match(/ml-(both|brown|black)/),n=Math.max(1,parseInt(a[1]||'1',10)||1);if(!m)return;if(!first)first=m[1];(m[1]=='both'?['brown','black']:[m[1]]).forEach(function(k){c[k]=Math.min(MAX,c[k]+n);});});
+try{if(c.brown||c.black)localStorage.setItem('mlcart2',JSON.stringify(c));var cp=q.get('coupon');if(cp&&/^MADISON40$/i.test(cp)&&!localStorage.getItem('mlused'))localStorage.setItem('mlpromo','MADISON40');}catch(e){}
+var u='product.html'+(first?'?v='+first:''),o=[];['utm_source','utm_medium','utm_campaign','utm_content','fbclid','cart_origin'].forEach(function(k){if(q.get(k))o.push(k+'='+encodeURIComponent(q.get(k)))});if(o.length)u+=(first?'&':'?')+o.join('&');location.replace(u+'#cart');})();
+</script></head><body><p><a href="product.html#cart">Continue to your cart</a></p></body></html>
