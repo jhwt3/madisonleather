@@ -1,116 +1,318 @@
-<!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Checkout | Madison Leather</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111;background:#fafafa}
-header{background:#fff;border-bottom:1px solid #eee;padding:14px;text-align:center}
-header a{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#111;text-decoration:none;font-size:18px}
-main{max-width:520px;margin:0 auto;padding:18px 16px 60px}
-h2{font-size:15px;margin:22px 0 10px;text-transform:uppercase;letter-spacing:.08em}
-.box{background:#fff;border:1px solid #e6e6e6;border-radius:10px;padding:14px}
-.item{display:flex;gap:12px;align-items:center;padding:6px 0}.item img{width:56px;height:56px;object-fit:cover;border-radius:6px;background:#eee}
-.item .n{flex:1;font-size:14px}.item .p{font-weight:600}
-.row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.row.t{font-weight:600;font-size:17px;border-top:1px solid #eee;margin-top:6px;padding-top:10px}
-s{color:#888;font-weight:400;margin-right:6px}.save{color:#1a7f37}
-select,input{width:100%;font:inherit;padding:11px;border:1px solid #ccc;border-radius:6px;background:#fff}
-label{font-size:13px;display:block;margin:10px 0 4px}
-#pay{width:100%;margin-top:18px;padding:15px;font:600 16px Inter,sans-serif;background:#111;color:#fff;border:0;border-radius:8px;cursor:pointer}
-#pay:disabled{opacity:.45;cursor:default}
-.note{font-size:13px;color:#555;text-align:center;margin:10px 0 0}
-#err{color:#b00020;font-size:14px;margin-top:10px;min-height:1em}
-.promo{display:flex;gap:8px}.promo input{flex:1}.promo button{padding:0 16px;border:1px solid #111;background:#fff;border-radius:6px;font:600 14px Inter}
-#test{display:none;position:fixed;left:6px;bottom:6px;z-index:99999;background:#c00;color:#fff;font:700 11px sans-serif;padding:3px 6px;border-radius:4px;pointer-events:none}
-#step2{display:none}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Madison Leather</title><meta name="description" content="Simple American quality. Two full-grain leather belts, brown or black. Hermann Oak leather, cut and finished by hand in Indiana."><meta name="robots" content="noindex,nofollow"><style>
+.co main{max-width:560px;margin:0 auto;padding:6px 18px 40px}
+.co h1{font:700 30px/1.1 'Oswald',sans-serif;text-transform:uppercase;margin:26px 0 6px;text-align:left}
+.co h2{font:600 17px/1.2 'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:26px 0 10px;text-align:left}
+.co .ob{border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;padding:6px 0 10px;font-family:'Inter',sans-serif}
+.co .item{display:flex;gap:12px;align-items:center;padding:10px 0}.co .item img{width:64px;height:64px;object-fit:cover;border-radius:4px;background:#f3f3f3}
+.co .item .n{flex:1;font:600 14px 'Inter',sans-serif}.co .item .p{font:600 15px 'Inter',sans-serif;white-space:nowrap}
+.co .row{display:flex;justify-content:space-between;font:14px 'Inter',sans-serif;padding:4px 0}
+.co .row.t{font:700 22px 'Oswald',sans-serif;border-top:1px solid #e5e5e5;margin-top:8px;padding-top:12px}
+.co s{color:#999;font-weight:400;margin-right:6px}.co .sv{color:#c8102e}
+.co select,.co input{width:100%;box-sizing:border-box;font:15px 'Inter',sans-serif;padding:13px;border:1px solid #ccc;border-radius:4px;background:#fff;color:#111}
+.co label{font:600 13px 'Inter',sans-serif;display:block;margin:12px 0 6px}
+.co .note{font:13px/1.5 'Inter',sans-serif;color:#555;margin:8px 0 0}
+.co .promo{display:flex;gap:8px}.co .promo input{flex:1}.co .promo .btn{width:auto;padding:0 18px;font-size:14px}
+.co .btn{background:#111;color:#fff;border:0;margin-top:16px}.co .btn:disabled{opacity:.45;cursor:default}
+.co .btn.add{background:#fff;color:#111}
+.co #err{color:#c8102e;font:14px 'Inter',sans-serif;margin-top:10px;min-height:1em}
+.co .tb{margin-top:20px}
+.co #step2{display:none}
 </style>
-</head><body>
-<div id="test">TEST DEVICE</div>
-<header><a href="/">Madison Leather</a></header>
-<main>
-<h2>Your order</h2>
-<div class="box"><div id="items"></div>
-<div class="row"><span>Subtotal</span><span id="sub"></span></div>
-<div class="row" id="discrow" style="display:none"><span>Discount</span><span class="save" id="disc"></span></div>
-<div class="row"><span>Shipping</span><span>Free</span></div>
-<div class="row t"><span>Total</span><span id="tot"></span></div>
-</div>
-
-<h2>Size</h2>
-<div class="box">
-<select id="size"><option value="">Pick your size</option>
-<option>S (waist 28-30)</option><option>M (waist 32-34)</option><option>L (waist 36-38)</option><option>XL (waist 40-42)</option><option>Custom cut (ships 10-14 days)</option></select>
-<div id="waistbox" style="display:none"><label for="waist">Your pant waist (inches)</label><input id="waist" inputmode="decimal" placeholder="e.g. 34"></div>
-<p class="note" style="text-align:left">Wrong size? Free swap.</p>
-<button id="next" style="width:100%;margin-top:10px;padding:13px;font:600 15px Inter;background:#111;color:#fff;border:0;border-radius:8px">Continue</button>
-</div>
-
-<div id="step2">
-<div id="express" style="margin-top:18px"></div>
-<h2>Contact</h2><div class="box"><div id="contact"></div></div>
-<h2>Shipping address</h2><div class="box"><div id="ship"></div></div>
-<h2>Payment</h2><div class="box"><div id="payel"></div>
-<label for="code">Discount code</label><div class="promo"><input id="code" autocomplete="off"><button id="apply" type="button">Apply</button></div>
-</div>
-<button id="pay" disabled>Pay</button>
-</div>
-<div id="err"></div>
-<p class="note">Free shipping. Arrives in 5-10 business days.</p>
-<p class="note">Secure payment by Stripe. Free 30-day returns. Lifetime guarantee.</p>
-</main>
-<script src="https://js.stripe.com/endive/stripe.js"></script>
 <script>
-var PK='pk_live_51UoDIR70TM1EHmqYX3YVKsIIX0k1Kr9w5wUhisPAoZPk9I7WWSikDE1BSUCBUmElLcjJsOZBU3B8xUEq7Vslxb1n0050Kumtjs', API='https://ml-checkout.old-cake-a8bb.workers.dev';
-var PRICE={brown:99,black:135},OFF=39,TITLE={brown:'Mocha',black:'Just Black'};
+/* Trey Dec 29: test devices. Open any page with ?mltest=1 once (?mltest=0 undoes). Then: no Meta pixel, no Klaviyo events, Stripe client_reference_id=test, TEST badge. */
+try{if(/[?&]mltest=1/.test(location.search))localStorage.setItem('mltest','1');if(/[?&]mltest=0/.test(location.search))localStorage.removeItem('mltest');if(localStorage.getItem('mltest')){window.MLTEST=1;window.fbq=function(){};window._fbq=window.fbq;document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent='TEST DEVICE';d.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99999;background:#c00;color:#fff;font:700 11px sans-serif;padding:3px 6px;border-radius:4px;pointer-events:none';document.body.appendChild(d);});}}catch(e){}
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1325281936449062');
+fbq('track', 'PageView');
+
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Cormorant+Garamond:wght@400;500&family=Inter:wght@100;300;400;500&family=Roboto+Mono:wght@500&family=Share+Tech+Mono&display=swap" rel="stylesheet"><style>:root{--accent:#111111;--bg:#ffffff;--ink:#111111;--tag:#111111}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--ink)}
+header{background:var(--accent);color:#fff;text-align:center;padding:10px 16px;font:600 14px/1.3 -apple-system,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 18px 40px}
+h1{font-size:30px;line-height:1.15;margin:8px 0 6px;text-align:center}
+.sub{text-align:center;margin:0 0 18px;font-size:17px;opacity:.8}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:16px;margin:16px 0}
+.card img{width:100%;height:auto;border-radius:10px;display:block}
+.price{font:700 22px/1.2 -apple-system,system-ui,sans-serif;margin:14px 0 4px}
+.note{font:14px/1.4 -apple-system,system-ui,sans-serif;opacity:.75;margin:0 0 12px}
+.tag{display:inline-block;background:var(--tag);color:#fff;font:700 12px -apple-system,system-ui,sans-serif;padding:4px 8px;border-radius:6px;margin-bottom:8px}
+a.buy{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font:700 18px -apple-system,system-ui,sans-serif;padding:15px;border-radius:10px}
+ul{font:16px/1.6 -apple-system,system-ui,sans-serif;padding-left:20px}h2{font-size:21px;margin:26px 0 6px}
+footer{text-align:center;font:13px -apple-system,system-ui,sans-serif;opacity:.6;padding:20px}
+body{font-family:'Inter',-apple-system,sans-serif;font-weight:300;background:#fff;color:#111;-webkit-font-smoothing:antialiased}
+header{background:#fff;color:#111;font:400 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:12px;border-bottom:1px solid #eee}
+.mast{text-align:center;padding:26px 12px 6px}.wm{font:500 26px/1 'Inter',sans-serif;letter-spacing:.42em;color:#111;text-decoration:none;padding-left:.42em}.wm .wl{display:block;font-weight:100;letter-spacing:.5em;margin-top:6px;position:relative;left:.21em}
+main{max-width:600px;padding:18px 20px 60px}
+h1{font:400 34px/1.15 'Cormorant Garamond',Georgia,serif;margin:40px 0 12px;letter-spacing:-.01em}
+.sub{font:300 14px/1.6 'Inter',sans-serif;color:#666;opacity:1;margin:0 0 40px}
+.trust{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font:400 10.5px/1.4 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#777}
+.card{background:none;box-shadow:none;border-radius:0;padding:0;margin:0 0 90px}
+.card img{border-radius:0}
+.price{font:400 22px/1.3 'Cormorant Garamond',serif;margin:16px 0 2px;text-align:center}
+.price s{color:#999;margin-right:4px}
+.note{font:300 13px/1.5 'Inter',sans-serif;color:#666;opacity:1;text-align:center;margin:0 0 16px}
+a.buy{background:#111;color:#fff;border-radius:0;font:500 12px/1 'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:18px}
+h2{font:400 22px/1.2 'Cormorant Garamond',serif;margin:38px 0 8px;text-align:center}
+.para{font:300 14.5px/1.75 'Inter',sans-serif;color:#444;text-align:center;margin:0 0 8px}
+footer{font:400 10.5px 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#888;opacity:1;padding:30px 20px;border-top:1px solid #eee}
+#sticky a.buy{border-radius:0}
+.card img{margin:0 -10px;width:calc(100% + 20px);max-width:none}
+h2{margin-top:56px}
+.card img{width:100vw;margin:0 0 0 calc(50% - 50vw);max-width:none}
+body{overflow-x:hidden}
+
+.kicker{font:400 10.5px/1.4 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8a5a2b;text-align:center;margin:36px 0 -24px}
+.stock{font:400 13px/1 'Share Tech Mono',ui-monospace,Menlo,monospace;letter-spacing:.02em;color:#666;text-align:center;margin:0 0 8px}
+.stock .sl{font:300 12px 'Inter',sans-serif;color:#666;letter-spacing:0}
+.stock-note{font:300 11px/1.5 'Inter',sans-serif;color:#888;text-align:center;margin:-4px 0 16px}
+.rev{text-align:center;margin:0 0 26px}.stars{color:#111;letter-spacing:.15em;font-size:13px}.stars .off{color:#ddd}.rt{font:300 14.5px/1.7 'Inter',sans-serif;color:#444;margin:6px 0 4px}.rn{font:400 10.5px/1.4 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#888;text-align:center;margin:0 0 8px}
+.stars .half{background:linear-gradient(90deg,#111 50%,#ddd 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ad-style restyle: bold condensed type, dark photo hero, yellow accent */
+:root{--y:#f2c230}
+header{background:#0e0e0e;color:#fff;border-bottom:0;font:500 12px/1 'Oswald',sans-serif;letter-spacing:.16em}
+.mast{display:none}
+.hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:86vh;background:#111 url(media/bench/hero-wood-m.jpg) center/cover;display:flex;flex-direction:column;justify-content:space-between;padding:22px 18px 34px;color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.8) 100%)}
+.hero>*{position:relative}
+.hero .wm2{font:600 13px/1 'Oswald',sans-serif;letter-spacing:.32em;text-align:center;color:#fff}
+.hero h1{font:700 clamp(64px,19vw,112px)/.9 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:18px 0 0;text-align:center;color:#fff}
+.hero h1 span{color:var(--y)}
+.hero .sub{color:#eee;font:400 16px/1.5 'Inter',sans-serif;margin:0;text-align:center}
+.hero .two{font:600 30px/1.1 'Oswald',sans-serif;text-transform:uppercase;text-align:center;margin:0 0 8px;color:#fff}
+.hero .two span{color:var(--y)}
+.hero a.cta{display:block;background:var(--y);color:#111;text-align:center;text-decoration:none;font:700 18px/1 'Oswald',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:18px;margin-top:18px}
+main>h1,main>.sub{display:none}
+main{padding-top:0}.hero{margin-bottom:50px}
+.price{font:700 34px/1.1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.price s{font-weight:500}
+.note{font:400 14px/1.5 'Inter',sans-serif;color:#444}
+a.buy{font:700 16px/1 'Oswald',sans-serif;letter-spacing:.14em;background:#0e0e0e}
+h2{font:700 36px/1 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+h2#american{color:#111}h2#american:after{content:"";display:block;width:60px;height:5px;background:var(--y);margin:12px auto 0}
+.para{font:400 15px/1.7 'Inter',sans-serif;color:#333}
+footer{font:500 11px 'Oswald',sans-serif;letter-spacing:.16em}
+.hero>div{width:100%;max-width:560px;margin:0 auto}
+@media(min-width:700px){.card img{width:100%;margin:0}.hero{min-height:78vh}}
+
+.stock{font:500 14px/1 'Oswald',sans-serif;letter-spacing:.06em;color:#333}
+.stock .sl{font:500 14px 'Oswald',sans-serif;letter-spacing:.06em;color:#333;text-transform:uppercase}
+.stock-note{font:400 12.5px/1.5 'Inter',sans-serif;color:#777}
+
+.card{margin-bottom:110px}.price{margin-top:22px}.note{margin-bottom:10px}h2{margin-top:70px}.para{max-width:420px;margin-left:auto;margin-right:auto}.hero .two{margin-bottom:4px}
+
+.rr{font:500 14px/1.5 'Inter',sans-serif;color:#111;background:#f4f1ea;border-left:3px solid #f2c230;padding:10px 14px;margin:10px auto 0;max-width:380px;text-align:left}
+
+@media(min-width:700px){.hero{background-image:url(media/bench/hero-wood-xl4.jpg)}}
+.policy{text-align:left;max-width:640px;margin:0 auto}.policy h1{font:700 34px/1.1 'Oswald',sans-serif;text-transform:uppercase;margin:36px 0 10px}.policy h2{font:600 17px/1.2 'Oswald',sans-serif;letter-spacing:.06em;margin:30px 0 6px;text-align:left}.policy h2:after{display:none}.policy .para{text-align:left;max-width:none;margin:0 0 10px}  /* Trey Dec 20: AI-upscaled (Real-ESRGAN x4 -> 3840w) same photo */
+
+#shop{scroll-margin-top:0}
+.gal{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:#f6f6f6}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gtrack::-webkit-scrollbar{display:none}
+.gtrack img{flex:0 0 100%;width:100%;min-width:0;height:auto;aspect-ratio:1/1;object-fit:contain;background:#fff;scroll-snap-align:start;display:block;margin:0;max-width:none}
+.gal .badge{position:absolute;left:14px;top:14px;background:var(--y,#f2c230);color:#111;font:600 12px/1 'Oswald',sans-serif;letter-spacing:.1em;padding:7px 9px;text-transform:uppercase;z-index:2}
+.gal .badge[hidden]{display:none}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#bbb}.dots i.on{background:#111}
+.thumbs{display:flex;gap:8px;margin:12px 0 14px}.thumbs img{width:62px;height:62px;object-fit:contain;border:1px solid #e3e3e3;background:#fff;cursor:pointer;margin:0;max-width:none}.thumbs img.on{border:2px solid #111}
+.rate{font:400 13px 'Inter',sans-serif;color:#555;display:flex;align-items:center;gap:6px;text-decoration:none}.rate .st{color:#111;letter-spacing:1px}
+.ptag{font:400 14px/1.4 'Inter',sans-serif;color:#555;margin:-2px 0 10px;text-align:left}#shop h1.pt{display:block;font:700 28px/1.1 'Oswald',sans-serif;text-transform:uppercase;margin:6px 0 8px;text-align:left;letter-spacing:0;color:#111}
+.pr{display:flex;align-items:baseline;gap:10px}.pr .now{font:600 24px 'Inter',sans-serif}.pr s{color:#999;font-size:17px}.pr .save{background:#c8102e;color:#fff;font:600 11.5px/1 'Inter',sans-serif;padding:5px 7px;border-radius:3px}.pr .save[hidden]{display:none}
+.spec{font:400 13px/1.4 'Inter',sans-serif;color:#333;margin:6px 0 0}
+.hol{font:500 12.5px/1.4 'Inter',sans-serif;color:#8a5a00;background:#fff6dc;border-radius:4px;padding:7px 10px;margin:2px 0 8px;display:inline-block}
+.tax{font:400 13px 'Inter',sans-serif;color:#666;margin:4px 0 6px}
+.lbl{font:600 12px/1 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 10px}.lbl span{font-weight:400;text-transform:none;letter-spacing:0;color:#555}
+.sw{display:flex;gap:12px}.sw button{width:44px;height:44px;border-radius:50%;border:1px solid #ccc;padding:3px;background:#fff;cursor:pointer}.sw button i{display:block;width:100%;height:100%;border-radius:50%}.sw button.on{border:2px solid #111}
+.szn{font:400 13px/1.5 'Inter',sans-serif;color:#555;margin:14px 0 0}.szn a{color:#111}
+.stk{margin:16px 0 0;font:500 13px 'Inter',sans-serif;color:#8a6d0b}.stk.hot{color:#c0392b}
+.sbar{height:4px;background:#eee;border-radius:2px;margin-top:7px}.sbar i{display:block;height:100%;background:#d4a017;border-radius:2px}.stk.hot .sbar i{background:#c0392b}
+#satc{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e5e5e5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+#satc.on{transform:none}#satc div{flex:1;min-width:0;font:400 13px/1.3 'Inter',sans-serif}#satc b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#satc .btn{width:auto;padding:14px 22px;background:#111;color:#fff;border:0;font-size:14px}
+body.cart-open #satc{display:none}
+.btn{display:block;width:100%;text-align:center;padding:17px;font:700 16px/1 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:4px;cursor:pointer;text-decoration:none}
+.btn.add{border:2px solid #111;color:#111;background:#fff;margin:16px 0 10px}
+#shop .bn{background:#0e0e0e;color:#fff}
+.pay{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 4px}.pay span{border:1px solid #ddd;border-radius:4px;font:600 10.5px/1 'Inter',sans-serif;padding:5px 7px;color:#333}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;padding:14px;background:#f7f5f0;border-radius:6px}
+.tb div{display:flex;gap:8px;align-items:center;font:400 12.5px/1.3 'Inter',sans-serif}.tb svg{flex:none}
+.acc details{border-bottom:1px solid #e5e5e5}.acc{border-top:1px solid #e5e5e5;margin-bottom:60px}
+.acc summary{list-style:none;padding:16px 0;display:flex;justify-content:space-between;font:600 13px 'Inter',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}.acc summary:after{content:"+";font-weight:400;font-size:18px;line-height:1}.acc details[open] summary:after{content:"\2212"}
+.acc .para{text-align:left;max-width:none;margin:0 0 16px}
+.bagb{position:fixed;top:44px;right:12px;z-index:20;width:44px;height:44px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bagb .n{position:absolute;right:-2px;top:-2px;background:#c8102e;color:#fff;border-radius:50%;width:18px;height:18px;font:600 10.5px/18px 'Inter',sans-serif;text-align:center}.bagb .n[hidden]{display:none}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(88vw,420px);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease;z-index:41;font-family:'Inter',sans-serif}
+body.cart-open .ov{opacity:1;pointer-events:auto}body.cart-open .dr{transform:none}body.cart-open #sticky{display:none}
+.dr .top{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid #eee;font:600 16px 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.dr .x{background:none;border:0;font-size:22px;cursor:pointer;line-height:1}
+.fs{padding:12px 16px;font-size:13px}.fs b{font-weight:600}.fs .bar{height:5px;background:#16a34a;border-radius:3px;margin-top:8px}
+.items{overflow-y:auto}
+.it{display:flex;gap:12px;padding:14px 16px;border-top:1px solid #eee}.it img{width:72px;height:72px;object-fit:cover;background:#f6f6f6;margin:0;max-width:none}
+.it .nm{font-weight:600;font-size:14px}.it .mt{font-size:12.5px;color:#666;margin-top:2px}.qty{display:inline-flex;align-items:center;border:1px solid #ccc;border-radius:4px;margin-top:8px}.qty button{background:none;border:0;width:32px;height:30px;font-size:16px;cursor:pointer;color:#111}.qty button:disabled{color:#ccc}.qty span{min-width:22px;text-align:center;font-size:14px}
+.it .rm{background:none;border:0;padding:0;margin-top:6px;font-size:12px;color:#666;text-decoration:underline;cursor:pointer}
+.it .p{margin-left:auto;font-weight:600;font-size:14px;white-space:nowrap}.it .p s{color:#999;font-weight:400;margin-right:4px}
+.disc{display:flex;justify-content:space-between;padding:10px 16px;border-top:1px solid #eee;font-size:13px;color:#16a34a;font-weight:600}
+.up{margin:10px 16px;border:2px dashed var(--y,#f2c230);background:#fffbea;border-radius:6px;padding:12px;display:flex;gap:10px;align-items:center}
+.up img{width:56px;height:56px;object-fit:cover;background:#fff;margin:0;max-width:none}.up .t{font-size:13px;line-height:1.35}.up .t b{display:block;font-size:14px}.up .t s{color:#999}.up .t em{color:#c8102e;font-style:normal;font-weight:600}
+.up button{margin-left:auto;background:#111;color:#fff;border:0;font:600 13px 'Inter',sans-serif;padding:10px 12px;border-radius:4px;white-space:nowrap;cursor:pointer}
+.empty{padding:30px 16px;text-align:center;color:#666;font-size:14px}
+.ft{margin-top:auto;border-top:1px solid #eee;padding:16px}
+.ft .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}.ft .row b{font-size:17px}.ft .row[hidden]{display:none}#cpro{color:#1a7f37}#cpro b{color:#1a7f37}#ctot s{color:#999;font-weight:400;font-size:14px;margin-right:4px}
+.ft .sm{font-size:12px;color:#777;margin-bottom:12px}.ft .grt{font-size:12px;color:#555;text-align:center;margin-top:10px}
+.ft .btn{background:#111;color:#fff}
+@media(min-width:700px){.gal{width:100%;margin-left:0}body main{max-width:680px}}
+
+h2#reviews{font:700 26px/1.1 'Oswald',sans-serif;text-transform:uppercase;text-align:left;margin:56px 0 16px}h2#reviews:after{display:none}
+.rev{text-align:left;border:1px solid #ececec;border-radius:6px;padding:14px 16px;margin:0 0 12px}
+.rev .rt{font:400 14.5px/1.6 'Inter',sans-serif;color:#222;margin:6px 0 4px}.rev .rn{text-align:left;margin:0}
+.rev .rr{margin:12px 0 0;max-width:none}
+footer{margin-bottom:0}body.pp footer{padding-bottom:90px}
+.shdr{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:60px;border-bottom:1px solid #eee;background:#fff}
+.shdr .logo{font:600 15px/1 'Oswald',sans-serif;letter-spacing:.32em;color:#111;text-decoration:none}
+.shdr .back{font:500 14px 'Inter',sans-serif;color:#111;text-decoration:none;width:60px}.shdr .sp{width:60px}
+body.pp .bagb{position:absolute;top:44px;box-shadow:none;background:none}
+body:not(.pp) .bagb{position:absolute}
+#catalog{scroll-margin-top:10px}
+#catalog h2.ch{font:700 32px/1 'Oswald',sans-serif;text-transform:uppercase;text-align:left;margin:10px 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px}
+.gc{display:block;text-decoration:none;color:#111}.gc.wide{grid-column:1/-1}
+.gi{position:relative;background:#f6f6f6}.gi img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin:0;max-width:none}
+.gc.wide .gi img{aspect-ratio:4/3}.gc.wide.oo .gi img{object-fit:contain;background:#fff}
+.gsave{position:absolute;left:10px;top:10px;background:#c8102e;color:#fff;font:600 11px/1 'Inter',sans-serif;padding:5px 7px;border-radius:3px}
+.gn{font:600 15px/1.25 'Inter',sans-serif;margin:10px 0 3px}.gc.wide .gn{font:700 22px/1.1 'Oswald',sans-serif;text-transform:uppercase}
+.gtag{position:absolute;left:10px;top:10px;background:#111;color:#fff;font:600 11px/1 'Inter',sans-serif;padding:5px 7px;border-radius:3px}
+.oov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:700 44px/.95 'Oswald',sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}.oov.big{font-size:56px}
+.pr .pn{font:400 16px 'Inter',sans-serif;color:#555}
+.oop{font:400 14.5px/1.6 'Inter',sans-serif;color:#333;padding-left:18px;margin:16px 0 20px}.oop li{margin-bottom:6px}
+.oneoff .bn{margin-top:4px}.oneoff .szn{margin-bottom:60px}
+.gc{display:flex;flex-direction:column}.gc>.gadd{margin-top:auto}.gc>div:has(+.gadd){margin-bottom:10px}.gadd{display:block;width:100%;padding:11px 8px;border:0;border-radius:4px;background:#111;color:#fff;font:600 14px 'Inter',sans-serif;cursor:pointer}.gadd:hover{background:#333}.gp{font:400 15px 'Inter',sans-serif}.gmo{font:500 12px/1.3 'Inter',sans-serif;color:#777;margin-top:3px}.gp s{color:#999;margin-left:4px}
+/* Trey Dec 20: phone look unchanged; wide screens get a real layout */
+@media(min-width:900px){
+body main{max-width:1120px;padding-left:32px;padding-right:32px}
+#shop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:24px}
+.pmed{position:sticky;top:56px}.pinf .pt{margin-top:4px}.oneoff .szn{margin-bottom:0}
+h2#reviews,.rev{max-width:760px;margin-left:auto;margin-right:auto}h2#reviews{margin-top:80px}
+.grid{grid-template-columns:repeat(4,1fr);gap:28px 22px}.gc.wide{grid-column:auto}
+.gc.wide .gi img{aspect-ratio:1/1;object-fit:contain;background:#fff}.gc.wide .gn{font:600 15px/1.25 'Inter',sans-serif;text-transform:none}
+#catalog h2.ch{font-size:40px;margin-top:40px}
+.hero h1{font-size:clamp(112px,10vw,150px)}
+}.bname{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}</style></head><body class="pp co">
+<header>Free shipping · 30-day returns</header><div class="shdr"><a class="back" href="./#catalog">&#8249; Shop</a><a class="logo" href="./">MADISON LEATHER</a><span class="sp"></span></div><main>
+<h1>Checkout</h1><h2>Your order</h2><div class="ob"><div id="items"></div><div class="row"><span>Subtotal</span><span id="sub"></span></div><div class="row" id="discrow" style="display:none"><span id="discn">Discount</span><span class="sv" id="disc"></span></div><div class="row"><span>Shipping</span><span>Free</span></div><div class="row t"><span>Total</span><span id="tot"></span></div></div><h2>Size</h2><select id="size"><option value="">Pick your size</option><option>S (waist 28-30)</option><option>M (waist 32-34)</option><option>L (waist 36-38)</option><option>XL (waist 40-42)</option><option>Custom cut (ships 10-14 days)</option></select><div id="waistbox" style="display:none"><label for="waist">Your pant waist (inches)</label><input id="waist" inputmode="decimal" placeholder="e.g. 34"></div><p class="note">Wrong size? Free swap.</p><button type="button" class="btn" id="next">Continue</button><div id="step2"><div id="express" style="margin-top:18px"></div><h2>Contact</h2><div id="contact"></div><h2>Shipping address</h2><div id="ship"></div><h2>Payment</h2><div id="payel"></div><label for="code">Discount code</label><div class="promo"><input id="code" autocomplete="off"><button type="button" class="btn add" id="apply">Apply</button></div><button type="button" class="btn" id="pay" disabled>Pay</button></div><div id="err"></div><p class="note">Free shipping. Arrives in 5-10 business days. Secure payment by Stripe.</p><div class="tb"><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M1 7h13v9H1zM14 10h5l3 3v3h-8"/><circle cx="5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Free shipping</div><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Free 30-day returns</div><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Lifetime guarantee</div><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6"><path d="M4 21V4M4 4h14l-3 4 3 4H4"/></svg>Handmade in Indiana</div></div></main><footer>© 2026 <span class="bname">Madison Leather</span> · 213 S Madison Ave, Anderson, Indiana &middot; <a href="mailto:contact@madisonpremiumleather.com" style="color:inherit">contact@madisonpremiumleather.com</a> &middot; <a href="shipping.html" style="color:inherit">Shipping &amp; Returns</a> &middot; <a href="faq.html" style="color:inherit">FAQ</a> &middot; <a href="privacy.html" style="color:inherit">Privacy</a> &middot; <a href="terms.html" style="color:inherit">Terms</a></footer>
+<script>
+// ?offer=<id> moves that offer's card to the top; otherwise default_offer goes first
+var q=new URLSearchParams(location.search),want=q.get('offer')||"both";
+var c=document.getElementById('o-'+want);if(c){var m=document.querySelector('main');m.insertBefore(c,m.querySelector('.card'));
+if(false)document.querySelectorAll('.card').forEach(function(x){if(x!==c)x.remove();});}
+document.querySelectorAll('a.buy').forEach(function(a){a.addEventListener('click',function(){
+fbq('track','InitiateCheckout',{content_name:a.dataset.offer,value:parseFloat(a.dataset.value),currency:'USD'});});});
+// ad-click visitors (fbclid or utm_content) tag checkouts client_reference_id=ad-<letter>; the tally counts only those
+(function(){try{if(q.get('fbclid')||q.get('utm_content'))localStorage.setItem('adsrc','ad-'+((q.get('utm_content')||'x').replace(/[^A-Za-z0-9]/g,'').slice(0,8)||'x'));
+var s=localStorage.getItem('adsrc');if(s)document.querySelectorAll('a.buy').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+'client_reference_id='+s;});}catch(e){}})();
+</script><script src="https://js.stripe.com/endive/stripe.js"></script>
+<script>
+(function(){var PK="pk_live_51UoDIR70TM1EHmqYX3YVKsIIX0k1Kr9w5wUhisPAoZPk9I7WWSikDE1BSUCBUmElLcjJsOZBU3B8xUEq7Vslxb1n0050Kumtjs",API="https://ml-checkout.old-cake-a8bb.workers.dev";
+var PRICE={brown:99,black:135},OFF=39;
 var q=new URLSearchParams(location.search);
-try{if(q.get('mltest')==='1')localStorage.setItem('mltest','1');if(q.get('mltest')==='0')localStorage.removeItem('mltest')}catch(e){}
-var TEST=false;try{TEST=localStorage.getItem('mltest')==='1'}catch(e){}
-if(TEST)document.getElementById('test').style.display='block';
 var cart={brown:0,black:0};try{var c=JSON.parse(localStorage.getItem('mlcart2')||'{}');cart.brown=Math.max(0,c.brown|0);cart.black=Math.max(0,c.black|0);}catch(e){}
 if(q.get('b')!==null||q.get('k')!==null){cart.brown=+q.get('b')||0;cart.black=+q.get('k')||0;}
 var promo='';try{promo=localStorage.getItem('mlpromo')||''}catch(e){}
 function $(i){return document.getElementById(i)}
 function money(n){return '$'+(n%1?n.toFixed(2):n)}
-var pairs=Math.min(cart.brown,cart.black),sb=cart.brown-pairs,sk=cart.black-pairs;
-var lines=[];
+var pairs=Math.min(cart.brown,cart.black),sb=cart.brown-pairs,sk=cart.black-pairs,lines=[];
 if(pairs)lines.push({n:'The Pair: Mocha + Just Black',q:pairs,p:PRICE.brown+PRICE.black-OFF,was:PRICE.brown+PRICE.black,img:'white-both.jpg'});
 if(sb)lines.push({n:'Mocha',q:sb,p:PRICE.brown,img:'white-brown.jpg'});
 if(sk)lines.push({n:'Just Black',q:sk,p:PRICE.black,img:'white-black.jpg'});
 var sub=lines.reduce(function(a,l){return a+l.p*l.q},0);
-if(!lines.length){$('items').innerHTML='<p>Your cart is empty. <a href="/">Shop belts</a></p>';$('next').disabled=true;}
-else $('items').innerHTML=lines.map(function(l){return '<div class="item"><img src="/media/bench/'+l.img+'" alt=""><div class="n">'+l.n+(l.q>1?' &times; '+l.q:'')+'</div><div class="p">'+(l.was?'<s>'+money(l.was*l.q)+'</s>':'')+money(l.p*l.q)+'</div></div>'}).join('');
+if(!lines.length){$('items').innerHTML='<p class="note">Your cart is empty. <a href="./#catalog">Shop belts</a></p>';$('next').disabled=true;}
+else $('items').innerHTML=lines.map(function(l){return '<div class="item"><img src="media/bench/'+l.img+'" alt=""><div class="n">'+l.n+(l.q>1?' &times; '+l.q:'')+'</div><div class="p">'+(l.was?'<s>'+money(l.was*l.q)+'</s>':'')+money(l.p*l.q)+'</div></div>'}).join('');
 function totals(subC,discC,totC){$('sub').textContent=money(subC/100);
- if(discC>0){$('discrow').style.display='';$('disc').textContent='-'+money(discC/100);$('tot').innerHTML='<s>'+money(subC/100)+'</s>'+money(totC/100);}
+ if(discC>0){$('discrow').style.display='';$('discn').textContent=$('code').value.trim()?'Code '+$('code').value.trim().toUpperCase()+' applied':'Discount';$('disc').textContent='-'+money(discC/100);$('tot').innerHTML='<s>'+money(subC/100)+'</s>'+money(totC/100);}
  else{$('discrow').style.display='none';$('tot').textContent=money(totC/100);}}
 totals(sub*100,0,sub*100);
 $('size').onchange=function(){$('waistbox').style.display=this.value.indexOf('Custom')===0?'':'none'};
 var checkout,actions;
 $('next').onclick=async function(){
- $('err').textContent='';var size=$('size').value,waist=$('waist').value;
+ $('err').textContent='';var size=$('size').value,waist=$('waist').value,btn=this;
  if(!size){$('err').textContent='Pick a size first.';return}
  if(size.indexOf('Custom')===0&&!waist){$('err').textContent='Enter your pant waist.';return}
- this.disabled=true;this.textContent='Loading...';
+ btn.disabled=true;btn.textContent='Loading...';
  try{
-  var r=await fetch(API+'/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brown:cart.brown,black:cart.black,size:size,waist:waist,test:TEST,src:(function(){try{return localStorage.getItem('adsrc')||''}catch(e){return ''}})()})});
+  var src='';try{src=localStorage.getItem('adsrc')||''}catch(e){}
+  var r=await fetch(API+'/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brown:cart.brown,black:cart.black,size:size,waist:waist,test:!!window.MLTEST,src:src})});
   var d=await r.json();if(!r.ok)throw new Error(d.error||'Something went wrong');
-  var stripe=Stripe(PK);
-  checkout=stripe.initCheckoutElementsSdk({clientSecret:d.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#111111',fontFamily:'Inter, system-ui, sans-serif',borderRadius:'6px'}}}});
+  checkout=Stripe(PK).initCheckoutElementsSdk({clientSecret:d.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#111111',colorText:'#111111',fontFamily:'Inter, system-ui, sans-serif',borderRadius:'4px'}},fonts:[{cssSrc:'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap'}]}});
   checkout.on('change',function(s){var t=s.total;totals(t.subtotal.minorUnitsAmount,t.discount.minorUnitsAmount,t.total.minorUnitsAmount);$('pay').disabled=!s.canConfirm;$('pay').textContent='Pay '+money(t.total.minorUnitsAmount/100);});
   var la=await checkout.loadActions();if(la.type!=='success')throw new Error('Could not load checkout');actions=la.actions;
   checkout.createContactDetailsElement().mount('#contact');
   checkout.createShippingAddressElement().mount('#ship');
   checkout.createPaymentElement().mount('#payel');
   try{checkout.createExpressCheckoutElement().mount('#express')}catch(e){}
-  $('step2').style.display='block';this.style.display='none';$('size').disabled=true;$('waist').disabled=true;
+  $('step2').style.display='block';btn.style.display='none';$('size').disabled=true;$('waist').disabled=true;
   if(promo){$('code').value=promo;applyCode()}
- }catch(e){$('err').textContent=e.message;this.disabled=false;this.textContent='Continue'}
+ }catch(e){$('err').textContent=e.message;btn.disabled=false;btn.textContent='Continue'}
 };
 async function applyCode(){var c=$('code').value.trim();if(!c||!actions)return;$('err').textContent='';
  var r=await actions.applyPromotionCode(c);if(r.type==='error')$('err').textContent=r.error.message;}
 $('apply').onclick=applyCode;
 $('pay').onclick=async function(){this.disabled=true;$('err').textContent='';
  var r=await actions.confirm();if(r.type==='error'){$('err').textContent=r.error.message;this.disabled=false;}};
+})();
+</script><div id="pp" role="dialog" aria-modal="true" aria-labelledby="pph" style="display:none">
+<div class="ppb">
+<button class="ppx" aria-label="Close" onclick="ppClose()">&times;</button>
+<div class="ppk">MADISON LEATHER</div>
+<div id="pp1">
+<h2 id="pph">$40 off<br>your first belt.</h2>
+<p class="pps">Give us your email and take $40 off. Mocha drops from <s>$99</s> to <b>$59</b>.</p>
+<form onsubmit="return ppGo(event)">
+<input id="ppe" type="email" required placeholder="Your email" autocomplete="email" aria-label="Email">
+<button id="ppbtn" type="submit">Get my $40 off</button>
+</form>
+<p id="pperr" class="ppf" style="display:none;color:#b00">Something went wrong. Please try again.</p>
+<a href="#" class="ppn" onclick="ppClose();return false">No thanks, I'll pay full price</a>
+<p class="ppf">One per customer. Unsubscribe anytime.</p>
+</div>
+<div id="pp2" style="display:none">
+<h2>You're in.</h2>
+<p class="pps">Your $40 off is applied at checkout automatically. Your code is <b>MADISON40</b>, and we've emailed it to you.</p>
+<button onclick="ppClose()">Shop now</button>
+</div>
+</div></div>
+<style>
+#pp{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.ppb{position:relative;background:#fff;color:#111;max-width:380px;width:100%;padding:34px 26px 22px;text-align:center;font-family:'Inter',-apple-system,sans-serif}
+.ppx{position:absolute;top:6px;right:10px;background:none;border:0;font-size:28px;line-height:1;color:#888;cursor:pointer;padding:6px}
+.ppk{font:500 11px/1 'Inter',sans-serif;letter-spacing:.32em;color:#888;margin-bottom:16px}
+.ppb h2{font:600 34px/1.05 'Oswald',sans-serif;text-transform:uppercase;margin:0 0 12px;letter-spacing:.02em}
+.pps{font-size:16px;line-height:1.45;margin:0 0 18px;font-weight:300}
+.ppb input{width:100%;box-sizing:border-box;border:1px solid #111;padding:14px;font-size:16px;margin:0 0 10px;border-radius:0}
+.ppb button[type=submit],#pp2 button{width:100%;background:#111;color:#fff;border:0;padding:15px;font:500 14px 'Inter',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.ppn{display:block;margin:14px 0 6px;font-size:13px;color:#888}
+.ppf{font-size:11px;color:#999;margin:6px 0 0}
+</style>
+<script>
+(function(){
+var LIVE=new Date('2026-12-22T00:00:00-05:00'),q=new URLSearchParams(location.search),force=q.get('popup')==='1';
+try{if(q.get('promo')==='1')localStorage.setItem('mlpromo','MADISON40');if(q.get('popup')==='reset'){localStorage.removeItem('mlpromo');localStorage.removeItem('ppdis');localStorage.removeItem('mlused');sessionStorage.removeItem('ppseen');}}catch(e){}
+function ok(){try{if(force)return true;if(new Date()<LIVE)return false;if(localStorage.getItem('mlpromo')||localStorage.getItem('mlused'))return false;
+return !sessionStorage.getItem('ppseen');}catch(e){return false;}}
+window.ppClose=function(){document.getElementById('pp').style.display='none';try{}catch(e){}};
+window.ppGo=function(ev){ev.preventDefault();var em=document.getElementById('ppe').value.trim(),b=document.getElementById('ppbtn');b.disabled=true;b.textContent='One sec...';
+fetch('https://a.klaviyo.com/client/subscriptions?company_id=XYvaqi',{method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},
+body:JSON.stringify({data:{type:'subscription',attributes:{custom_source:'Site popup $40',profile:{data:{type:'profile',attributes:{email:em}}}},relationships:{list:{data:{type:'list',id:'WpNt7M'}}}}})})
+.then(function(r){if(!r.ok)throw 0;try{localStorage.setItem('mlpromo','MADISON40');localStorage.setItem('mlem',em);}catch(e){}
+try{fbq('track','Lead',{content_name:'popup40'});}catch(e){}
+document.getElementById('pp1').style.display='none';document.getElementById('pp2').style.display='block';
+})
+.catch(function(){b.disabled=false;b.textContent='Get my $40 off';document.getElementById('pperr').style.display='block';});return false;};
+// any Stripe checkout link clicked after signup gets the code, even if it was built before
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');var pc;try{pc=localStorage.getItem('mlpromo');}catch(x){}
+if(a&&pc&&a.href.indexOf('prefilled_promo_code')<0)a.href+=(a.href.indexOf('?')<0?'?':'&')+'prefilled_promo_code='+encodeURIComponent(pc);},true);
+if(ok())setTimeout(function(){document.getElementById('pp').style.display='flex';try{sessionStorage.setItem('ppseen','1');}catch(e){}},force?300:4000);
+})();
 </script>
 </body></html>
