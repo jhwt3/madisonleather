@@ -224,7 +224,7 @@ var D={"both": {"label": "The Pair", "title": "The Pair: Mocha + Black", "tag": 
 var COL=ORDER.filter(function(x){return x!=PAIR;});
 try{var sv=JSON.parse(localStorage.getItem('mlcart2')||'{}');COL.forEach(function(x){cart[x]=Math.max(0,Math.min(MAX,sv[x]|0));});}catch(e){}
 var q=new URLSearchParams(location.search);if(D[q.get('v')])cur=q.get('v');else if(D[q.get('offer')])cur=q.get('offer');
-function ref(u){try{var s=window.MLTEST?'test':localStorage.getItem('adsrc');if(s)u+=(u.indexOf('?')<0?'?':'&')+'client_reference_id='+s;var pc=localStorage.getItem('mlpromo');if(pc){var b=u.split('?')[0];if(PU[b])u=PU[b]+u.slice(b.length);}if(pc)u+=(u.indexOf('?')<0?'?':'&')+'prefilled_promo_code='+encodeURIComponent(pc);}catch(e){}return u;}
+var PAYPAGE='/pay.html';function ref(u){try{var s=window.MLTEST?'test':localStorage.getItem('adsrc');if(s)u+=(u.indexOf('?')<0?'?':'&')+'client_reference_id='+s;var pc=localStorage.getItem('mlpromo');if(pc){var b=u.split('?')[0];if(PU[b])u=PU[b]+u.slice(b.length);}if(pc)u+=(u.indexOf('?')<0?'?':'&')+'prefilled_promo_code='+encodeURIComponent(pc);}catch(e){}return u;}
 function $(i){return document.getElementById(i);}
 function m(x){return '$'+x;}
 function n(x){return cart[x]|0;}
@@ -239,7 +239,7 @@ function render(){try{localStorage.setItem('mlcart2',JSON.stringify(cart));}catc
  if(t&&lo&&n(lo)<MAX){var d=D[lo];h+='<div class="up"><img src="'+d.img+'" alt=""><div class="t"><b>Add '+d.label+'</b>Make it a pair: <em>'+m(P.price)+'</em> <s>'+m(pc)+'</s><br>Save '+m(pc-P.price)+'</div><button type="button" data-add="'+lo+'">+ Add</button></div>';}
  if(!t)h='<div class="empty">Your cart is empty.</div>';
  $('citems').innerHTML=h;$('ctitle').textContent='Your cart ('+t+')';$('bagn').textContent=t;$('bagn').hidden=!t;
- $('csub').textContent=o?m(o.price)+'.00':'$0.00';var pcd=null;try{pcd=localStorage.getItem('mlpromo');}catch(e){}var off=(pcd&&o)?Math.min(40,o.price):0;$('cpro').hidden=$('ctot').hidden=!off;if(off){$('cpron').textContent='Code '+pcd+' applied';$('cprov').textContent='-'+m(off)+'.00';$('ctotv').innerHTML='<s>'+m(o.price)+'.00</s> '+m(o.price-off)+'.00';}var ck=$('ck');ck.style.opacity=o?1:.4;ck.href=o?ref(o.url):'#';ck.dataset.offer=o?o.id:'';ck.dataset.value=o?o.price:0;
+ $('csub').textContent=o?m(o.price)+'.00':'$0.00';var pcd=null;try{pcd=localStorage.getItem('mlpromo');}catch(e){}var off=(pcd&&o)?Math.min(40,o.price):0;$('cpro').hidden=$('ctot').hidden=!off;if(off){$('cpron').textContent='Code '+pcd+' applied';$('cprov').textContent='-'+m(off)+'.00';$('ctotv').innerHTML='<s>'+m(o.price)+'.00</s> '+m(o.price-off)+'.00';}var ck=$('ck');ck.style.opacity=o?1:.4;ck.href=o?PAYPAGE:'#';ck.dataset.offer=o?o.id:'';ck.dataset.value=o?o.price:0;
  [].forEach.call($('citems').querySelectorAll('[data-q]'),function(b){b.onclick=function(){var x=b.dataset.q;(x==PAIR?COL:[x]).forEach(function(y){cart[y]=Math.max(0,Math.min(MAX,n(y)+(+b.dataset.d)));});render();};});
  [].forEach.call($('citems').querySelectorAll('[data-add]'),function(b){b.onclick=function(){add(b.dataset.add);};});}
 function kl(nm,pr){try{var em=localStorage.getItem('mlem');if(!em||window.MLTEST)return;fetch('https://a.klaviyo.com/client/events?company_id=XYvaqi',{method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:{type:'event',attributes:{properties:pr,value:pr.$value,metric:{data:{type:'metric',attributes:{name:nm}}},profile:{data:{type:'profile',attributes:{email:em}}}}}})});}catch(e){}}
@@ -261,7 +261,7 @@ if($('gtrack')){
   $('pcmp').textContent=d.compare?m(d.compare):'';$('psave').hidden=!d.compare;$('psave').textContent='SAVE '+m(d.compare-d.price);
   [].forEach.call(document.querySelectorAll('#sw button'),function(b){b.className=b.dataset.v==v?'on':'';});
   [].forEach.call(document.querySelectorAll('.stk'),function(b){b.style.display=b.dataset.v==v?'':'none';});
-  $('sname').textContent=d.title;$('sprice').textContent=m(d.price);var bn=$('buynow');bn.href=ref(d.url);bn.dataset.offer=v;bn.dataset.value=d.price;
+  $('sname').textContent=d.title;$('sprice').textContent=m(d.price);var bn=$('buynow');bn.href=PAYPAGE+'?b='+(v==PAIR||v=='brown'?1:0)+'&k='+(v==PAIR||v=='black'?1:0);bn.dataset.offer=v;bn.dataset.value=d.price;
   try{history.replaceState(null,'','?'+(function(){var p=new URLSearchParams(location.search);p.delete('offer');p.set('v',v);return p.toString();})()+location.hash);}catch(e){}
 }
  [].forEach.call(document.querySelectorAll('#sw button'),function(b){b.onclick=function(){pick(b.dataset.v);};});
