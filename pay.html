@@ -11,117 +11,130 @@ fbq('track', 'PageView');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Cormorant+Garamond:wght@400;500&family=Inter:wght@100;300;400;500&family=Roboto+Mono:wght@500&family=Share+Tech+Mono&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}
-body.co{margin:0;background:#fff;color:#000;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.co a{color:#000}
-.co .logo{display:block;text-align:center;padding:21px 16px;border-bottom:1px solid #dedede;font:700 21px/1 'Oswald',sans-serif;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;color:#000}
-.co .wrap{display:grid;grid-template-columns:1fr;min-height:calc(100vh - 64px)}
-.co .main{padding:20px 21px 30px;max-width:620px;width:100%;margin:0 auto}
-.co .side{background:#f5f5f5;border-bottom:1px solid #dedede}
-.co .tog{display:flex;justify-content:space-between;align-items:center;width:100%;padding:17px 21px;background:#f5f5f5;border:0;border-bottom:1px solid #dedede;font:inherit;font-size:14px;cursor:pointer;color:#000}
-.co .tog .l{display:flex;align-items:center;gap:6px}.co .tog .ch{transition:transform .2s}.co .tog.open .ch{transform:rotate(180deg)}
-.co .tog .tt{font-size:18px;font-weight:600}
-.co .sumin{display:none;padding:20px 21px}.co .sumin.open{display:block}
-.co .item{display:flex;align-items:center;gap:14px;padding:6px 0 14px}
-.co .th{position:relative;width:64px;height:64px;flex:0 0 64px;border:1px solid #dedede;border-radius:8px;background:#fff}
-.co .th img{width:100%;height:100%;object-fit:cover;border-radius:7px}
-.co .qb{position:absolute;top:-9px;right:-9px;min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:#666;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
-.co .item .nm{flex:1;font-size:14px}.co .item .nm small{display:block;color:#707070;font-size:12px}
-.co .item .pr{font-size:14px;white-space:nowrap}.co .item .pr s{color:#707070;margin-right:6px}
-.co .disc{display:flex;gap:10px;margin:8px 0 18px}
-.co .disc input{flex:1}
-.co input.tx,.co select.tx{width:100%;height:50px;padding:0 13px;border:1px solid #dedede;border-radius:5px;font:inherit;font-size:14px;background:#fff;color:#000;-webkit-appearance:none;appearance:none}
-.co select.tx{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23707070' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center}
-.co input.tx:focus,.co select.tx:focus{outline:0;border-color:#000;box-shadow:0 0 0 1px #000}
-.co .ab{height:50px;padding:0 18px;border:1px solid #dedede;border-radius:5px;background:#f5f5f5;color:#707070;font:inherit;font-weight:600;cursor:pointer}
-.co .ab.on{background:#000;color:#fff;border-color:#000}
-.co .ln{display:flex;justify-content:space-between;padding:3px 0;font-size:14px}
-.co .ln .k{color:#000}.co .ln.code .v{color:#000}
-.co .ln.tot{padding-top:12px;font-size:19px;font-weight:600}.co .ln.tot .cur{font-size:12px;font-weight:400;color:#707070;margin-right:6px}
-.co .ln.tot s{font-size:14px;font-weight:400;color:#707070;margin-right:6px}
-.co .tag{display:inline-flex;align-items:center;gap:4px;background:#ebebeb;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600;margin-left:6px}
-.co h2{font-size:21px;font-weight:600;margin:30px 0 14px;letter-spacing:0;text-transform:none;font-family:inherit}
-.co .exh{text-align:center;color:#707070;font-size:14px;margin:6px 0 12px}
-.co #express{min-height:10px;transition:opacity .2s}.co #express.lock{opacity:.35;pointer-events:none}
-.co .or{display:flex;align-items:center;gap:12px;color:#707070;font-size:14px;margin:22px 0 0}.co .or:before,.co .or:after{content:"";flex:1;height:1px;background:#dedede}
-.co .sub{color:#707070;font-size:14px;margin:-8px 0 14px}
-.co .sm{display:flex;justify-content:space-between;align-items:center;border:1px solid #000;border-radius:5px;background:#f5f5f5;padding:15px 16px;font-size:14px}
-.co .sm b{font-weight:600}
-.co .hint{color:#707070;font-size:12px;margin:6px 0 0}
-.co #paybtn{display:block;width:100%;height:58px;margin:26px 0 0;border:0;border-radius:5px;background:#000;color:#fff;font:inherit;font-size:19px;font-weight:600;cursor:pointer}
-.co #paybtn:disabled{opacity:.5;cursor:default}
-.co #err{color:#d91a1a;font-size:14px;margin-top:12px;min-height:1em}
-.co .flinks{border-top:1px solid #dedede;margin-top:34px;padding:16px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px}
-.co .flinks a{color:#000;text-decoration:underline}
-.co .sloading{color:#707070;font-size:14px;padding:12px 0}
-@media(min-width:1000px){
- .co .logo{text-align:left;padding:24px calc(50vw - 500px + 38px)}
- .co .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .co .main{grid-column:1;grid-row:1;max-width:none;margin:0;padding:38px 38px 40px max(38px,calc(50vw - 500px + 38px));justify-self:stretch}
- .co .main>*{max-width:570px;margin-left:auto}
- .co .side{grid-column:2;grid-row:1;border-left:1px solid #dedede;border-bottom:0}
- .co .tog{display:none}
- .co .sumin{display:block;position:sticky;top:0;padding:38px max(38px,calc(50vw - 500px + 38px)) 38px 38px;max-width:none}
- .co .sumin>*{max-width:420px}
+body.co{margin:0;background:#fff;color:#1a1a1a;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Ubuntu,sans-serif;-webkit-font-smoothing:antialiased}
+.co .wrap{max-width:440px;margin:0 auto;padding:0 16px 24px}
+.co .hd{display:flex;justify-content:space-between;align-items:center;height:48px}
+.co .logo{font:700 15px/1 'Oswald',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#1a1a1a;text-decoration:none}
+.co .det{border:0;background:none;font:inherit;font-size:14px;color:#1a1a1a;display:flex;align-items:center;gap:4px;cursor:pointer;padding:0;text-decoration:underline dotted;text-underline-offset:3px}
+.co .det svg{transition:transform .2s}.co .det.open svg{transform:rotate(180deg)}
+.co .prod{text-align:center;padding:16px 0 8px}
+.co .prod img{width:200px;height:160px;object-fit:contain;display:block;margin:0 auto 12px}
+.co .pn{color:#1a1a1ab3;font-size:16px;font-weight:500}
+.co .amt{font-size:28px;font-weight:600;letter-spacing:-.01em;margin:2px 0 10px;color:#1a1a1ae6}
+.co .amt s{font-size:18px;font-weight:400;color:#1a1a1a80;margin-right:8px}
+.co .pill{display:inline-flex;align-items:center;gap:6px;background:#0000000d;border:0;border-radius:6px;padding:9px 12px;font:inherit;font-size:14px;font-weight:500;color:#1a1a1a;cursor:pointer}
+.co .pill:hover{background:#00000014}
+.co .codebox{display:none;gap:8px;max-width:300px;margin:8px auto 0}.co .codebox.open{display:flex}
+.co .chip{display:inline-flex;align-items:center;gap:6px;background:#0000000d;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600}
+.co .chip button{border:0;background:none;cursor:pointer;font-size:14px;color:#1a1a1a80;padding:0}
+.co .lines{display:none;border-top:1px solid #1a1a1a1a;margin-top:6px;padding-top:12px}.co .lines.open{display:block}
+.co .li{display:flex;gap:16px;padding:8px 0}.co .li img{width:42px;height:42px;object-fit:contain;flex:0 0 42px}
+.co .li .n{flex:1;font-size:14px;font-weight:500}.co .li .n small{display:block;color:#1a1a1a80;font-weight:400;font-size:12px}.co .li .v{font-size:14px;font-weight:500;white-space:nowrap}
+.co .rows{margin-left:58px}
+.co .rw{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;font-weight:500}
+.co .rw.b{border-top:1px solid #1a1a1a1a}
+.co .rw small{display:block;color:#1a1a1a80;font-size:12px;font-weight:400}
+.co .rw .g{color:#1a1a1a80;font-weight:400}
+.co .rw.tot{font-size:16px;font-weight:600;border-top:1px solid #1a1a1a1a;margin-top:6px;padding-top:16px}
+.co .ex{margin:8px 0 0}.co #express:empty+.orr{display:none}
+.co .orr{display:flex;align-items:center;gap:10px;color:#1a1a1a80;font-size:14px;margin:20px 0 0}.co .orr:before,.co .orr:after{content:"";flex:1;height:1px;background:#1a1a1a1a}
+.co h3{font-size:17px;font-weight:500;color:#1a1a1ae6;margin:28px 0 16px}
+.co label{display:block;font-size:14.5px;font-weight:400;color:#30313d;margin:0 0 4px}
+.co .rows .chipwrap{display:none!important}
+.co .fld{margin-bottom:22px}
+.co input.tx,.co select.tx{width:100%;height:44px;padding:0 12px;border:1px solid #e6e6e6;border-radius:6px;font:inherit;font-size:16px;color:#1a1a1a;background:#fff;box-shadow:0 1px 1px #00000008,0 3px 6px #00000005;-webkit-appearance:none;appearance:none}
+.co select.tx{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%231a1a1a' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center}
+.co select.tx:invalid,.co select.tx.ph{color:#1a1a1a80}
+.co input.tx:focus,.co select.tx:focus{outline:0;border-color:#1a1a1a;box-shadow:0 0 0 3px #1a1a1a26}
+.co .help{font-size:13px;color:#1a1a1ab3;margin:12px 0 0}
+.co .fine{font-size:13px;color:#1a1a1ab3;margin:20px 0 0;line-height:1.5}
+.co #paybtn{display:block;width:100%;height:48px;margin:16px 0 0;border:0;border-radius:6px;background:#111;color:#fff;font:inherit;font-size:16px;font-weight:500;cursor:pointer;box-shadow:0 1px 1px #00000014}
+.co #paybtn:disabled{opacity:.6;cursor:default}
+.co #err{color:#df1b41;font-size:13px;margin-top:10px;min-height:1em}
+.co .pw{display:flex;justify-content:center;align-items:center;gap:14px;font-size:12px;color:#1a1a1a80;margin:20px 0 10px}
+.co .pw a{color:#1a1a1a80;text-decoration:none}.co .pw .sep{width:1px;height:16px;background:#1a1a1a33}
+.co .pw b{color:#1a1a1a99;font-weight:700;letter-spacing:-.02em}
+.co .sload{color:#1a1a1a80;font-size:14px;padding:10px 0}
+@media(min-width:992px){
+ .co .wrap{max-width:none;padding:0;display:flex;min-height:100vh}
+ .co .left{flex:1;display:flex;justify-content:flex-end;padding:48px 80px 48px 40px}
+ .co .left>div{width:380px}
+ .co .right{flex:1;padding:48px 40px 48px 80px;box-shadow:-15px 0 30px -12px #0000001a;background:#fff}
+ .co .right>div{width:380px}
+ .co .hd{height:auto;margin:0 0 32px}.co .logo{font-size:21px}
+ .co .det{display:none}
+ .co .prod{text-align:left;padding:0}.co .prod img{display:none}
+ .co .pn{font-size:16px}.co .amt{font-size:36px;margin:2px 0 26px}
+ .co .prod .pill,.co .prod .codebox,.co .prod .chipwrap{display:none!important}
+ .co .lines{display:block;border-top:0;margin:0;padding:0}
+ .co h3:first-child{margin-top:0}
 }
+@media(max-width:991px){.co .rows .pill,.co .rows .codebox,.co .rows .chipwrap{display:none!important}}
 </style></head><body class="co">
-<a class="logo" href="./">MADISON LEATHER</a><div class="wrap"><aside class="side"><button type="button" class="tog" id="tog"><span class="l"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.7"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg> Order summary <svg class="ch" width="11" height="11" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="#000" stroke-width="1.6"/></svg></span><span class="tt" id="ttop"></span></button><div class="sumin" id="sumin"><div id="items"></div><div class="disc"><input class="tx" id="code" placeholder="Discount code" autocomplete="off"><button type="button" class="ab" id="apply">Apply</button></div><div class="ln"><span class="k">Subtotal</span><span id="sub"></span></div><div class="ln code" id="discrow" style="display:none"><span class="k">Discount<span class="tag" id="discn"></span></span><span id="disc"></span></div><div class="ln"><span class="k">Shipping</span><span>FREE</span></div><div class="ln tot"><span>Total</span><span><span class="cur">USD</span><span id="tot"></span></span></div></div></aside><div class="main"><h2 style="margin-top:4px">Size</h2><select class="tx" id="size"><option value="">Choose your size</option><option>S (waist 28-30)</option><option>M (waist 32-34)</option><option>L (waist 36-38)</option><option>XL (waist 40-42)</option><option>Custom cut (ships 10-14 days)</option></select><div id="waistbox" style="display:none;margin-top:10px"><input class="tx" id="waist" inputmode="decimal" placeholder="Your pant waist (inches)"></div><p class="hint">Wrong size? Free swap within 30 days.</p><p class="exh" style="margin-top:22px">Express checkout</p><div id="express" class="lock"></div><div class="or">OR</div><h2>Contact</h2><div id="contact"><div class="sloading">Loading...</div></div><h2>Delivery</h2><div id="ship"></div><h2>Shipping method</h2><div class="sm"><span>Free shipping<br><span style="color:#707070">5 to 10 business days</span></span><b>FREE</b></div><h2>Payment</h2><p class="sub">All transactions are secure and encrypted.</p><div id="payel"></div><button type="button" id="paybtn" disabled>Pay now</button><div id="err"></div><div class="flinks"><a href="shipping.html">Shipping &amp; Returns</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></div><script src="https://js.stripe.com/endive/stripe.js"></script>
+<div class="wrap"><div class="left"><div><div class="hd"><a class="logo" href="./">MADISON LEATHER</a><button type="button" class="det" id="det">Details <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="#1a1a1a" stroke-width="1.6"/></svg></button></div><div class="prod"><img id="pimg" alt=""><div class="pn" id="pname"></div><div class="amt" id="pamt"></div><button type="button" class="pill" data-code>Add code <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="#1a1a1a" stroke-width="1.6"/></svg></button><div class="codebox"><input class="tx" data-codein placeholder="Add promotion code" autocomplete="off"><button type="button" class="pill" data-apply>Apply</button></div><div class="chipwrap"></div></div><div class="lines" id="lines"><div id="items"></div><div class="rows"><div class="rw b"><span>Subtotal</span><span id="sub"></span></div><button type="button" class="pill" data-code>Add promotion code </button><div class="codebox"><input class="tx" data-codein placeholder="Add promotion code" autocomplete="off"><button type="button" class="pill" data-apply>Apply</button></div><div class="chipwrap"></div><div class="rw" id="discrow" style="display:none"><span><span id="discn"></span><small id="disco"></small></span><span id="disc"></span></div><div class="rw"><span>Shipping<small>Free shipping</small></span><span class="g">Free</span></div><div class="rw tot"><span>Total due</span><span id="tot"></span></div></div></div></div></div><div class="right"><div><div class="ex"><div id="express"></div><div class="orr">Or</div></div><h3>Shipping information</h3><div class="fld" id="contact"><div class="sload">Loading...</div></div><div class="fld"><label for="size">Size</label><select class="tx ph" id="size"><option value="">Select...</option><option>S (waist 28-30)</option><option>M (waist 32-34)</option><option>L (waist 36-38)</option><option>XL (waist 40-42)</option><option>Custom cut (ships 10-14 days)</option></select><div id="waistbox" style="display:none;margin-top:10px"><input class="tx" id="waist" inputmode="decimal" placeholder="Pant waist (in), custom cut only"></div></div><div id="ship"></div><p class="help">Free shipping. Arrives in 5-10 business days.</p><h3>Payment method</h3><div id="payel"></div><p class="fine" id="fine"></p><button type="button" id="paybtn" disabled>Pay</button><div id="err"></div><div class="pw"><span>Powered by <b>stripe</b></span><span class="sep"></span><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div></div></div></div><script src="https://js.stripe.com/endive/stripe.js"></script>
 <script>
-(function(){var PK="pk_live_51UoDIR70TM1EHmqYX3YVKsIIX0k1Kr9w5wUhisPAoZPk9I7WWSikDE1BSUCBUmElLcjJsOZBU3B8xUEq7Vslxb1n0050Kumtjs",API="https://ml-checkout.old-cake-a8bb.workers.dev";
+(function(){var PK="pk_live_51UoDIR70TM1EHmqYX3YVKsIIX0k1Kr9w5wUhisPAoZPk9I7WWSikDE1BSUCBUmElLcjJsOZBU3B8xUEq7Vslxb1n0050Kumtjs",API="https://ml-checkout.old-cake-a8bb.workers.dev",NM={"both": "Madison Leather, The Pair: Mocha + Just Black", "brown": "Madison Leather Mocha", "black": "Madison Leather Just Black"};
 var PRICE={brown:99,black:135},OFF=39;
 var q=new URLSearchParams(location.search);
 var cart={brown:0,black:0};try{var c=JSON.parse(localStorage.getItem('mlcart2')||'{}');cart.brown=Math.max(0,c.brown|0);cart.black=Math.max(0,c.black|0);}catch(e){}
 if(q.get('b')!==null||q.get('k')!==null){cart.brown=+q.get('b')||0;cart.black=+q.get('k')||0;}
 var promo='';try{promo=localStorage.getItem('mlpromo')||''}catch(e){}
 function $(i){return document.getElementById(i)}
+function all(s){return [].slice.call(document.querySelectorAll(s))}
 function money(n){return '$'+n.toFixed(2)}
 var pairs=Math.min(cart.brown,cart.black),sb=cart.brown-pairs,sk=cart.black-pairs,lines=[];
-if(pairs)lines.push({n:'The Pair: Mocha + Just Black',q:pairs,p:PRICE.brown+PRICE.black-OFF,was:PRICE.brown+PRICE.black,img:'white-both.jpg'});
-if(sb)lines.push({n:'Mocha',q:sb,p:PRICE.brown,img:'white-brown.jpg'});
-if(sk)lines.push({n:'Just Black',q:sk,p:PRICE.black,img:'white-black.jpg'});
+if(pairs)lines.push({n:NM.both,q:pairs,p:PRICE.brown+PRICE.black-OFF,img:'white-both.jpg'});
+if(sb)lines.push({n:NM.brown,q:sb,p:PRICE.brown,img:'white-brown.jpg'});
+if(sk)lines.push({n:NM.black,q:sk,p:PRICE.black,img:'white-black.jpg'});
 var sub=lines.reduce(function(a,l){return a+l.p*l.q},0);
-function itemsHtml(){var sz=$('size').value;return lines.map(function(l){return '<div class="item"><div class="th"><img src="media/bench/'+l.img+'" alt=""><span class="qb">'+l.q+'</span></div><div class="nm">'+l.n+(sz?'<small>'+sz+'</small>':'')+'</div><div class="pr">'+(l.was?'<s>'+money(l.was*l.q)+'</s>':'')+money(l.p*l.q)+'</div></div>'}).join('')}
-function drawItems(){$('items').innerHTML=lines.length?itemsHtml():'<p>Your cart is empty. <a href="./#catalog">Shop belts</a></p>'}
-drawItems();
+var one=lines.length===1&&lines[0].q===1;
+if(one){$('pimg').src='media/bench/'+lines[0].img;$('pname').textContent=lines[0].n;}else{$('pimg').style.display='none';$('pname').textContent='Pay Madison Leather';}
+if(window.matchMedia('(min-width:992px)').matches)$('pname').textContent='Pay Madison Leather';
+$('items').innerHTML=lines.length?lines.map(function(l){return '<div class="li"><img src="media/bench/'+l.img+'" alt=""><div class="n">'+l.n+(l.q>1?'<small>Qty '+l.q+'</small>':'')+'</div><div class="v">'+money(l.p*l.q)+'</div></div>'}).join(''):'<p>Your cart is empty. <a href="./#catalog">Shop belts</a></p>';
+$('fine').textContent=(pairs?'Pair pricing: $'+(OFF*pairs)+' less than buying them separately. ':'')+'Free shipping \u00b7 Free 30-day returns \u00b7 Lifetime guarantee.';
+var curCode='';
 function totals(subC,discC,totC,code){$('sub').textContent=money(subC/100);
- if(discC>0){$('discrow').style.display='';$('discn').textContent=code||'';$('disc').textContent='-'+money(discC/100);$('tot').innerHTML='<s>'+money(subC/100)+'</s>'+money(totC/100);}
- else{$('discrow').style.display='none';$('tot').textContent=money(totC/100);}
- $('ttop').textContent=money(totC/100);}
+ if(discC>0){$('discrow').style.display='';$('discn').textContent=code||'Discount';$('disco').textContent='$'+(discC/100)+' off';$('disc').textContent='-'+money(discC/100);$('pamt').innerHTML='<s>'+money(subC/100)+'</s>'+money(totC/100);}
+ else{$('discrow').style.display='none';$('pamt').textContent=money(totC/100);}
+ $('tot').textContent=money(totC/100);
+ curCode=discC>0?(code||''):'';
+ all('.chipwrap').forEach(function(w){w.innerHTML=curCode?'<span class="chip">'+curCode+' <button type="button" aria-label="Remove code" data-rm>&#10005;</button></span>':''});
+ all('[data-code]').forEach(function(b){b.style.display=curCode?'none':''});
+ all('[data-rm]').forEach(function(b){b.onclick=removeCode});}
 totals(sub*100,0,sub*100);
-$('tog').onclick=function(){this.classList.toggle('open');$('sumin').classList.toggle('open')};
+$('det').onclick=function(){this.classList.toggle('open');$('lines').classList.toggle('open')};
+all('[data-code]').forEach(function(b){b.onclick=function(){var bx=b.parentNode.querySelector('.codebox');bx.classList.add('open');b.style.display='none';bx.querySelector('input').focus();}});
 function sizeOk(){var s=$('size').value;return s&&(s.indexOf('Custom')!==0||$('waist').value.trim())}
-function lockExpress(){$('express').classList.toggle('lock',!sizeOk())}
-$('size').onchange=function(){$('waistbox').style.display=this.value.indexOf('Custom')===0?'':'none';drawItems();lockExpress();$('err').textContent=''};
-$('waist').oninput=lockExpress;
+$('size').onchange=function(){this.classList.toggle('ph',!this.value);$('waistbox').style.display=this.value.indexOf('Custom')===0?'':'none';$('err').textContent=''};
 var actions,sid,canConfirm=false;
-function setPay(){$('paybtn').disabled=!(actions&&canConfirm)}
+function setPay(){$('paybtn').disabled=!actions}
 async function saveSize(){var r=await fetch(API+'/size',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:sid,size:$('size').value,waist:$('waist').value})});var d=await r.json();if(!r.ok)throw new Error(d.error||'Something went wrong');}
 async function pay(){$('err').textContent='';
- if(!sizeOk()){$('err').textContent=$('size').value?'Enter your pant waist.':'Choose your size first.';$('size').focus();return false}
+ if(!sizeOk()){$('err').textContent=$('size').value?'Enter your pant waist.':'Select your size.';$('size').focus();return false}
  try{await saveSize()}catch(e){$('err').textContent=e.message;return false}
  var r=await actions.confirm();if(r.type==='error'){$('err').textContent=r.error.message;return false}return true}
+async function applyCode(c){c=(c||'').trim();if(!c||!actions)return;$('err').textContent='';
+ var r=await actions.applyPromotionCode(c);if(r.type==='error'){await new Promise(function(z){setTimeout(z,1200)});r=await actions.applyPromotionCode(c);}if(r.type==='error')$('err').textContent=r.error.message;else{curCode=c.toUpperCase();all('.codebox').forEach(function(x){x.classList.remove('open')});}}
+async function removeCode(){if(!actions)return;try{await actions.removePromotionCode()}catch(e){}}
+all('[data-apply]').forEach(function(b){b.onclick=function(){applyCode(b.parentNode.querySelector('input').value)}});
+all('[data-codein]').forEach(function(i){i.onkeydown=function(ev){if(ev.key==='Enter')applyCode(i.value)}});
 if(lines.length)(async function(){
  try{
   var src='';try{src=localStorage.getItem('adsrc')||''}catch(e){}
   var r=await fetch(API+'/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brown:cart.brown,black:cart.black,test:!!window.MLTEST,src:src})});
   var d=await r.json();if(!r.ok)throw new Error(d.error||'Something went wrong');sid=d.id;
-  var checkout=Stripe(PK).initCheckoutElementsSdk({clientSecret:d.clientSecret,elementsOptions:{
-   fonts:[],appearance:{theme:'stripe',labels:'floating',variables:{colorPrimary:'#000000',colorText:'#000000',colorTextSecondary:'#707070',colorDanger:'#d91a1a',fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",fontSizeBase:'14px',borderRadius:'5px',spacingUnit:'4px'},
-   rules:{'.Input':{border:'1px solid #dedede',boxShadow:'none',padding:'14px 13px'},'.Input:focus':{border:'1px solid #000',boxShadow:'0 0 0 1px #000'},'.Tab':{border:'1px solid #dedede',boxShadow:'none'},'.Tab--selected':{border:'1px solid #000',boxShadow:'0 0 0 1px #000'},'.AccordionItem':{border:'1px solid #dedede',boxShadow:'none'}}}}});
-  checkout.on('change',function(s){var t=s.total,dc=(s.discountAmounts&&s.discountAmounts[0]&&(s.discountAmounts[0].promotionCode||s.discountAmounts[0].displayName))||$('code').value.trim().toUpperCase();totals(t.subtotal.minorUnitsAmount,t.discount.minorUnitsAmount,t.total.minorUnitsAmount,dc);canConfirm=s.canConfirm;setPay();});
+  var checkout=Stripe(PK).initCheckoutElementsSdk({clientSecret:d.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#111111',colorText:'#1a1a1a',fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Ubuntu, sans-serif",borderRadius:'6px'}}}});
+  checkout.on('change',function(s){var t=s.total;totals(t.subtotal.minorUnitsAmount,t.discount.minorUnitsAmount,t.total.minorUnitsAmount,curCode||(promo||'').toUpperCase());canConfirm=s.canConfirm;setPay();});
   var la=await checkout.loadActions();if(la.type!=='success')throw new Error('Could not load checkout');actions=la.actions;
   $('contact').innerHTML='';
   checkout.createContactDetailsElement().mount('#contact');
   checkout.createShippingAddressElement().mount('#ship');
-  checkout.createPaymentElement({layout:'accordion'}).mount('#payel');
+  checkout.createPaymentElement({layout:{type:'accordion',defaultCollapsed:true,radios:'always',spacedAccordionItems:false}}).mount('#payel');
   try{var ex=checkout.createExpressCheckoutElement();ex.on('confirm',function(){pay()});ex.mount('#express')}catch(e){}
-  if(promo){$('code').value=promo;applyCode()}
+  if(promo)applyCode(promo);
   setPay();
  }catch(e){$('err').textContent=e.message}
 })();
-async function applyCode(){var c=$('code').value.trim();if(!c||!actions)return;$('err').textContent='';
- var r=await actions.applyPromotionCode(c);if(r.type==='error')$('err').textContent=r.error.message;}
-$('code').oninput=function(){$('apply').classList.toggle('on',!!this.value.trim())};
-$('apply').onclick=applyCode;
 $('paybtn').onclick=async function(){this.disabled=true;var ok=await pay();if(!ok)setPay();};
 })();
 </script></body></html>
