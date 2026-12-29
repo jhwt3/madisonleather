@@ -150,9 +150,9 @@ if(lines.length)(async function(){
   $('contact').innerHTML='';
   checkout.createContactDetailsElement().mount('#contact');
   checkout.createShippingAddressElement().mount('#ship');
-  checkout.createPaymentElement({layout:{type:'accordion',defaultCollapsed:true,radios:'always',spacedAccordionItems:false}}).mount('#payel');
-  try{var ex=checkout.createExpressCheckoutElement({buttonHeight:54,buttonTheme:{applePay:'black',googlePay:'black'},buttonType:{applePay:'plain',googlePay:'plain'},paymentMethods:{applePay:'always',googlePay:'always',link:'never',amazonPay:'never',paypal:'never',klarna:'never'}});
-   ex.on('ready',function(ev){var a=ev&&ev.availablePaymentMethods;if(a&&(a.applePay||a.googlePay))$('exwrap').classList.remove('none')});
+  checkout.createPaymentElement({layout:{type:'accordion',defaultCollapsed:true,radios:'always',spacedAccordionItems:false},wallets:{applePay:'never',googlePay:'never',link:'never'}}).mount('#payel');
+  try{var ex=checkout.createExpressCheckoutElement({buttonHeight:54,buttonTheme:{applePay:'black',googlePay:'black'},buttonType:{applePay:'plain',googlePay:'plain'},paymentMethods:{applePay:'always',googlePay:'always',link:'auto',amazonPay:'auto',paypal:'auto',klarna:'auto'},layout:{maxColumns:1,maxRows:6,overflow:'never'}});
+   ex.on('ready',function(ev){var a=ev&&ev.availablePaymentMethods;if(a&&Object.keys(a).some(function(k){return a[k]}))$('exwrap').classList.remove('none')});
    ex.on('confirm',async function(ev){$('exerr').textContent='';try{await saveSize()}catch(e){$('exerr').textContent=e.message;return}var r=await actions.confirm({expressCheckoutConfirmEvent:ev});if(r&&r.type==='error')$('exerr').textContent=r.error.message});
    ex.mount('#express')}catch(e){}
   if(promo)applyCode(promo);
