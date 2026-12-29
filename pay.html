@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Checkout | Madison Leather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111;background:#fafafa}
+header{background:#fff;border-bottom:1px solid #eee;padding:14px;text-align:center}
+header a{font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#111;text-decoration:none;font-size:18px}
+main{max-width:520px;margin:0 auto;padding:18px 16px 60px}
+h2{font-size:15px;margin:22px 0 10px;text-transform:uppercase;letter-spacing:.08em}
+.box{background:#fff;border:1px solid #e6e6e6;border-radius:10px;padding:14px}
+.item{display:flex;gap:12px;align-items:center;padding:6px 0}.item img{width:56px;height:56px;object-fit:cover;border-radius:6px;background:#eee}
+.item .n{flex:1;font-size:14px}.item .p{font-weight:600}
+.row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.row.t{font-weight:600;font-size:17px;border-top:1px solid #eee;margin-top:6px;padding-top:10px}
+s{color:#888;font-weight:400;margin-right:6px}.save{color:#1a7f37}
+select,input{width:100%;font:inherit;padding:11px;border:1px solid #ccc;border-radius:6px;background:#fff}
+label{font-size:13px;display:block;margin:10px 0 4px}
+#pay{width:100%;margin-top:18px;padding:15px;font:600 16px Inter,sans-serif;background:#111;color:#fff;border:0;border-radius:8px;cursor:pointer}
+#pay:disabled{opacity:.45;cursor:default}
+.note{font-size:13px;color:#555;text-align:center;margin:10px 0 0}
+#err{color:#b00020;font-size:14px;margin-top:10px;min-height:1em}
+.promo{display:flex;gap:8px}.promo input{flex:1}.promo button{padding:0 16px;border:1px solid #111;background:#fff;border-radius:6px;font:600 14px Inter}
+#test{display:none;background:#c00;color:#fff;text-align:center;font:600 12px Inter;padding:4px}
+#step2{display:none}
+</style>
+</head><body>
+<div id="test">TEST DEVICE</div>
+<header><a href="/">Madison Leather</a></header>
+<main>
+<h2>Your order</h2>
+<div class="box"><div id="items"></div>
+<div class="row"><span>Subtotal</span><span id="sub"></span></div>
+<div class="row" id="discrow" style="display:none"><span>Discount</span><span class="save" id="disc"></span></div>
+<div class="row"><span>Shipping</span><span>Free</span></div>
+<div class="row t"><span>Total</span><span id="tot"></span></div>
+</div>
+
+<h2>Size</h2>
+<div class="box">
+<select id="size"><option value="">Pick your size</option>
+<option>S (waist 28-30)</option><option>M (waist 32-34)</option><option>L (waist 36-38)</option><option>XL (waist 40-42)</option><option>Custom cut (ships 10-14 days)</option></select>
+<div id="waistbox" style="display:none"><label for="waist">Your pant waist (inches)</label><input id="waist" inputmode="decimal" placeholder="e.g. 34"></div>
+<p class="note" style="text-align:left">Wrong size? Free swap.</p>
+<button id="next" style="width:100%;margin-top:10px;padding:13px;font:600 15px Inter;background:#111;color:#fff;border:0;border-radius:8px">Continue</button>
+</div>
+
+<div id="step2">
+<div id="express" style="margin-top:18px"></div>
+<h2>Contact</h2><div class="box"><div id="contact"></div></div>
+<h2>Shipping address</h2><div class="box"><div id="ship"></div></div>
+<h2>Payment</h2><div class="box"><div id="payel"></div>
+<label for="code">Discount code</label><div class="promo"><input id="code" autocomplete="off"><button id="apply" type="button">Apply</button></div>
+</div>
+<button id="pay" disabled>Pay</button>
+</div>
+<div id="err"></div>
+<p class="note">Free shipping. Arrives in 5-10 business days.</p>
+<p class="note">Secure payment by Stripe. Free 30-day returns. Lifetime guarantee.</p>
+</main>
+<script src="https://js.stripe.com/endive/stripe.js"></script>
+<script>
+var PK='pk_live_51UoDIR70TM1EHmqYX3YVKsIIX0k1Kr9w5wUhisPAoZPk9I7WWSikDE1BSUCBUmElLcjJsOZBU3B8xUEq7Vslxb1n0050Kumtjs', API='https://ml-checkout.old-cake-a8bb.workers.dev';
+var PRICE={brown:99,black:135},OFF=39,TITLE={brown:'Mocha',black:'Just Black'};
+var q=new URLSearchParams(location.search);
+if(q.get('mltest')==='1')try{localStorage.setItem('mltest','1')}catch(e){}
+var TEST=false;try{TEST=localStorage.getItem('mltest')==='1'}catch(e){}
+if(TEST)document.getElementById('test').style.display='block';
+var cart={brown:0,black:0};try{var c=JSON.parse(localStorage.getItem('mlcart2')||'{}');cart.brown=Math.max(0,c.brown|0);cart.black=Math.max(0,c.black|0);}catch(e){}
+if(q.get('b')!==null||q.get('k')!==null){cart.brown=+q.get('b')||0;cart.black=+q.get('k')||0;}
+var promo='';try{promo=localStorage.getItem('mlpromo')||''}catch(e){}
+function $(i){return document.getElementById(i)}
+function money(n){return '$'+(n%1?n.toFixed(2):n)}
+var pairs=Math.min(cart.brown,cart.black),sb=cart.brown-pairs,sk=cart.black-pairs;
+var lines=[];
+if(pairs)lines.push({n:'The Pair: Mocha + Just Black',q:pairs,p:PRICE.brown+PRICE.black-OFF,was:PRICE.brown+PRICE.black,img:'white-both.jpg'});
+if(sb)lines.push({n:'Mocha',q:sb,p:PRICE.brown,img:'white-brown.jpg'});
+if(sk)lines.push({n:'Just Black',q:sk,p:PRICE.black,img:'white-black.jpg'});
+var sub=lines.reduce(function(a,l){return a+l.p*l.q},0);
+if(!lines.length){$('items').innerHTML='<p>Your cart is empty. <a href="/">Shop belts</a></p>';$('next').disabled=true;}
+else $('items').innerHTML=lines.map(function(l){return '<div class="item"><img src="/media/bench/'+l.img+'" alt=""><div class="n">'+l.n+(l.q>1?' &times; '+l.q:'')+'</div><div class="p">'+(l.was?'<s>'+money(l.was*l.q)+'</s>':'')+money(l.p*l.q)+'</div></div>'}).join('');
+function totals(subC,discC,totC){$('sub').textContent=money(subC/100);
+ if(discC>0){$('discrow').style.display='';$('disc').textContent='-'+money(discC/100);$('tot').innerHTML='<s>'+money(subC/100)+'</s>'+money(totC/100);}
+ else{$('discrow').style.display='none';$('tot').textContent=money(totC/100);}}
+totals(sub*100,0,sub*100);
+$('size').onchange=function(){$('waistbox').style.display=this.value.indexOf('Custom')===0?'':'none'};
+var checkout,actions;
+$('next').onclick=async function(){
+ $('err').textContent='';var size=$('size').value,waist=$('waist').value;
+ if(!size){$('err').textContent='Pick a size first.';return}
+ if(size.indexOf('Custom')===0&&!waist){$('err').textContent='Enter your pant waist.';return}
+ this.disabled=true;this.textContent='Loading...';
+ try{
+  var r=await fetch(API+'/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brown:cart.brown,black:cart.black,size:size,waist:waist,test:TEST})});
+  var d=await r.json();if(!r.ok)throw new Error(d.error||'Something went wrong');
+  var stripe=Stripe(PK);
+  checkout=stripe.initCheckoutElementsSdk({clientSecret:d.clientSecret,elementsOptions:{appearance:{theme:'stripe',variables:{colorPrimary:'#111111',fontFamily:'Inter, system-ui, sans-serif',borderRadius:'6px'}}}});
+  checkout.on('change',function(s){var t=s.total;totals(t.subtotal.minorUnitsAmount,t.discount.minorUnitsAmount,t.total.minorUnitsAmount);$('pay').disabled=!s.canConfirm;$('pay').textContent='Pay '+money(t.total.minorUnitsAmount/100);});
+  var la=await checkout.loadActions();if(la.type!=='success')throw new Error('Could not load checkout');actions=la.actions;
+  checkout.createContactDetailsElement().mount('#contact');
+  checkout.createShippingAddressElement().mount('#ship');
+  checkout.createPaymentElement().mount('#payel');
+  try{checkout.createExpressCheckoutElement().mount('#express')}catch(e){}
+  $('step2').style.display='block';this.style.display='none';$('size').disabled=true;$('waist').disabled=true;
+  if(promo){$('code').value=promo;applyCode()}
+ }catch(e){$('err').textContent=e.message;this.disabled=false;this.textContent='Continue'}
+};
+async function applyCode(){var c=$('code').value.trim();if(!c||!actions)return;$('err').textContent='';
+ var r=await actions.applyPromotionCode(c);if(r.type==='error')$('err').textContent=r.error.message;}
+$('apply').onclick=applyCode;
+$('pay').onclick=async function(){this.disabled=true;$('err').textContent='';
+ var r=await actions.confirm();if(r.type==='error'){$('err').textContent=r.error.message;this.disabled=false;}};
+</script>
+</body></html>
