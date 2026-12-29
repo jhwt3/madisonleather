@@ -2,6 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shipping &amp; Returns | Madison Leather</title><meta name="description" content="Simple American quality. Two full-grain leather belts, brown or black. Hermann Oak leather, cut and finished by hand in Indiana.">
 <script>
+/* Trey Dec 29: test devices. Open any page with ?mltest=1 once (?mltest=0 undoes). Then: no Meta pixel, no Klaviyo events, Stripe client_reference_id=test, TEST badge. */
+try{if(/[?&]mltest=1/.test(location.search))localStorage.setItem('mltest','1');if(/[?&]mltest=0/.test(location.search))localStorage.removeItem('mltest');if(localStorage.getItem('mltest')){window.MLTEST=1;window.fbq=function(){};window._fbq=window.fbq;document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent='TEST DEVICE';d.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99999;background:#c00;color:#fff;font:700 11px sans-serif;padding:3px 6px;border-radius:4px;pointer-events:none';document.body.appendChild(d);});}}catch(e){}
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1325281936449062');
 fbq('track', 'PageView');
@@ -202,7 +204,7 @@ var D={"both": {"label": "The Pair", "title": "The Pair: Mocha + Black", "tag": 
 var COL=ORDER.filter(function(x){return x!=PAIR;});
 try{var sv=JSON.parse(localStorage.getItem('mlcart2')||'{}');COL.forEach(function(x){cart[x]=Math.max(0,Math.min(MAX,sv[x]|0));});}catch(e){}
 var q=new URLSearchParams(location.search);if(D[q.get('v')])cur=q.get('v');else if(D[q.get('offer')])cur=q.get('offer');
-function ref(u){try{var s=localStorage.getItem('adsrc');if(s)u+=(u.indexOf('?')<0?'?':'&')+'client_reference_id='+s;var pc=localStorage.getItem('mlpromo');if(pc){var b=u.split('?')[0];if(PU[b])u=PU[b]+u.slice(b.length);}if(pc)u+=(u.indexOf('?')<0?'?':'&')+'prefilled_promo_code='+encodeURIComponent(pc);}catch(e){}return u;}
+function ref(u){try{var s=window.MLTEST?'test':localStorage.getItem('adsrc');if(s)u+=(u.indexOf('?')<0?'?':'&')+'client_reference_id='+s;var pc=localStorage.getItem('mlpromo');if(pc){var b=u.split('?')[0];if(PU[b])u=PU[b]+u.slice(b.length);}if(pc)u+=(u.indexOf('?')<0?'?':'&')+'prefilled_promo_code='+encodeURIComponent(pc);}catch(e){}return u;}
 function $(i){return document.getElementById(i);}
 function m(x){return '$'+x;}
 function n(x){return cart[x]|0;}
@@ -220,7 +222,7 @@ function render(){try{localStorage.setItem('mlcart2',JSON.stringify(cart));}catc
  $('csub').textContent=o?m(o.price)+'.00':'$0.00';var pcd=null;try{pcd=localStorage.getItem('mlpromo');}catch(e){}var off=(pcd&&o)?Math.min(40,o.price):0;$('cpro').hidden=$('ctot').hidden=!off;if(off){$('cpron').textContent='Code '+pcd+' applied';$('cprov').textContent='-'+m(off)+'.00';$('ctotv').innerHTML='<s>'+m(o.price)+'.00</s> '+m(o.price-off)+'.00';}var ck=$('ck');ck.style.opacity=o?1:.4;ck.href=o?ref(o.url):'#';ck.dataset.offer=o?o.id:'';ck.dataset.value=o?o.price:0;
  [].forEach.call($('citems').querySelectorAll('[data-q]'),function(b){b.onclick=function(){var x=b.dataset.q;(x==PAIR?COL:[x]).forEach(function(y){cart[y]=Math.max(0,Math.min(MAX,n(y)+(+b.dataset.d)));});render();};});
  [].forEach.call($('citems').querySelectorAll('[data-add]'),function(b){b.onclick=function(){add(b.dataset.add);};});}
-function kl(nm,pr){try{var em=localStorage.getItem('mlem');if(!em)return;fetch('https://a.klaviyo.com/client/events?company_id=XYvaqi',{method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:{type:'event',attributes:{properties:pr,value:pr.$value,metric:{data:{type:'metric',attributes:{name:nm}}},profile:{data:{type:'profile',attributes:{email:em}}}}}})});}catch(e){}}
+function kl(nm,pr){try{var em=localStorage.getItem('mlem');if(!em||window.MLTEST)return;fetch('https://a.klaviyo.com/client/events?company_id=XYvaqi',{method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:{type:'event',attributes:{properties:pr,value:pr.$value,metric:{data:{type:'metric',attributes:{name:nm}}},profile:{data:{type:'profile',attributes:{email:em}}}}}})});}catch(e){}}
 function add(v){(v==PAIR?COL:[v]).forEach(function(x){cart[x]=Math.min(MAX,n(x)+1);});fbq('track','AddToCart',{content_name:v,value:D[v].price,currency:'USD'});render();kl('Added to Cart',{$value:D[v].price,ItemName:D[v].title,ImageURL:'https://madisonpremiumleather.com/'+(D[v].gal&&D[v].gal[0]||''),CartURL:'https://madisonpremiumleather.com/?promo=1&utm_content=abandon'});}  /* Trey Dec 27: abandoned-cart email (Klaviyo), only for popup signups */
 function open(){document.body.classList.add('cart-open');}function close(){document.body.classList.remove('cart-open');}
 $('bagb').onclick=open;$('cx').onclick=close;$('ov').onclick=close;

@@ -1,6 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Thank you! · Madison Leather</title>
 <meta name="robots" content="noindex"><script>
+/* Trey Dec 29: test devices. Open any page with ?mltest=1 once (?mltest=0 undoes). Then: no Meta pixel, no Klaviyo events, Stripe client_reference_id=test, TEST badge. */
+try{if(/[?&]mltest=1/.test(location.search))localStorage.setItem('mltest','1');if(/[?&]mltest=0/.test(location.search))localStorage.removeItem('mltest');if(localStorage.getItem('mltest')){window.MLTEST=1;window.fbq=function(){};window._fbq=window.fbq;document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.textContent='TEST DEVICE';d.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99999;background:#c00;color:#fff;font:700 11px sans-serif;padding:3px 6px;border-radius:4px;pointer-events:none';document.body.appendChild(d);});}}catch(e){}
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1325281936449062');
 fbq('track', 'PageView');
