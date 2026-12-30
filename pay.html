@@ -127,7 +127,8 @@ function sizeOk(){var s=$('size').value;return s&&(s.indexOf('Custom')!==0||$('w
 if(ap)h+='<div class="xb ap"> Pay</div>';else if(/Android|Chrome/.test(ua)&&!/iPhone|iPad/.test(ua))h+='<div class="xb gp">G Pay</div>';
 h+='<div class="xb lk">Pay securely with <b style="margin-left:5px">link</b></div><div class="xb az">amazon pay</div>';
 $('exph').innerHTML=h;})();
-function slotRdy(id){var sl=$('s-'+id);if(sl)sl.classList.add('rdy');}
+function slotRdy(id){var sl=$('s-'+id);if(!sl||sl.classList.contains('rdy')||sl.dataset.w)return;sl.dataset.w=1;var real=sl.querySelector('.ph+div'),last=-1,same=0,n=0;
+ (function chk(){var h=real.getBoundingClientRect().height;if(h>10&&Math.abs(h-last)<1)same++;else same=0;last=h;n++;if(same>=4||n>50){sl.classList.add('rdy');return}setTimeout(chk,50)})();}
 setTimeout(function(){['contact','ship','payel','express'].forEach(slotRdy)},8000);
 function lockEx(){var ok=sizeOk();$('exwrap').classList.toggle('lock',!ok);if(ok)$('exerr').textContent=''}
 $('size').onchange=function(){this.classList.toggle('ph',!this.value);$('waistbox').style.display=this.value.indexOf('Custom')===0?'':'none';$('err').textContent='';lockEx()};
@@ -153,7 +154,8 @@ if(lines.length)(async function(){
   var d=await r.json();if(!r.ok)throw new Error(d.error||'Something went wrong');sid=d.id;
   if(!window.Stripe)await new Promise(function(z){$('sjs').addEventListener('load',z)});
   var checkout=Stripe(PK).initCheckoutElementsSdk({clientSecret:d.clientSecret,elementsOptions:{fonts:[{cssSrc:'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap'}],appearance:{theme:'stripe',variables:{colorPrimary:'#111111',colorText:'#111111',fontFamily:"Inter, -apple-system, BlinkMacSystemFont, sans-serif",borderRadius:'4px'},rules:{'.Input':{border:'1px solid #cccccc',boxShadow:'none'},'.Input:focus':{border:'1px solid #111111',boxShadow:'0 0 0 1px #111111'},'.Label':{fontWeight:'500',color:'#111111'},'.AccordionItem':{boxShadow:'none',border:'1px solid #e5e5e5'}}}}});
-  checkout.on('change',function(s){var t=s.total;totals(t.subtotal.minorUnitsAmount,t.discount.minorUnitsAmount,t.total.minorUnitsAmount,curCode||(promo||'').toUpperCase());canConfirm=s.canConfirm;setPay();});
+  var promoPend=!!promo,lastT=null;
+  checkout.on('change',function(s){var t=s.total;lastT=t;canConfirm=s.canConfirm;setPay();if(promoPend&&!t.discount.minorUnitsAmount)return;totals(t.subtotal.minorUnitsAmount,t.discount.minorUnitsAmount,t.total.minorUnitsAmount,curCode||(promo||'').toUpperCase());canConfirm=s.canConfirm;setPay();});
   var laP=checkout.loadActions();
   $('contact').innerHTML='';
   var ce=checkout.createContactDetailsElement();ce.on&&ce.on('ready',function(){slotRdy('contact')});ce.mount('#contact');
@@ -164,7 +166,7 @@ if(lines.length)(async function(){
    ex.on('confirm',async function(ev){$('exerr').textContent='';try{await saveSize()}catch(e){$('exerr').textContent=e.message;return}var r=await actions.confirm({expressCheckoutConfirmEvent:ev});if(r&&r.type==='error')$('exerr').textContent=r.error.message});
    ex.mount('#express')}catch(e){}
   var la=await laP;if(la.type!=='success'){if(usedPre){try{var M3=JSON.parse(localStorage.getItem('mlpre2')||'{}');delete M3[PK0];localStorage.setItem('mlpre2',JSON.stringify(M3))}catch(e){}location.reload();return}throw new Error('Could not load checkout');}actions=la.actions;
-  if(promo)applyCode(promo);
+  if(promo)applyCode(promo).finally(function(){promoPend=false;if(lastT)totals(lastT.subtotal.minorUnitsAmount,lastT.discount.minorUnitsAmount,lastT.total.minorUnitsAmount,curCode||(promo||'').toUpperCase())});
   setPay();
  }catch(e){$('err').textContent=e.message}
 })();
