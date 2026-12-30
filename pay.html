@@ -124,8 +124,10 @@ $('det').onclick=function(){this.classList.toggle('open');$('lines').classList.t
 all('[data-code]').forEach(function(b){b.onclick=function(){var bx=b.parentNode.querySelector('.codebox');bx.classList.add('open');b.style.display='none';bx.querySelector('input').focus();}});
 function sizeOk(){var s=$('size').value;return s&&(s.indexOf('Custom')!==0||$('waist').value.trim())}
 (function(){var h='',ua=navigator.userAgent;var ap=false;try{ap=!!(window.ApplePaySession&&ApplePaySession.canMakePayments())}catch(e){}
-if(ap)h+='<div class="xb ap"> Pay</div>';else if(/Android|Chrome/.test(ua)&&!/iPhone|iPad/.test(ua))h+='<div class="xb gp">G Pay</div>';
-h+='<div class="xb lk">Pay securely with <b style="margin-left:5px">link</b></div><div class="xb az">amazon pay</div>';
+var XB={applePay:'<div class="xb ap"> Pay</div>',googlePay:'<div class="xb gp">G Pay</div>',link:'<div class="xb lk">Pay securely with <b style="margin-left:5px">link</b></div>',amazonPay:'<div class="xb az">amazon pay</div>'};
+var wl=null;try{wl=JSON.parse(localStorage.getItem('mlwal')||'null')}catch(e){}
+if(!wl){wl=[];if(ap)wl.push('applePay');else if(/Android|Chrome/.test(ua)&&!/iPhone|iPad/.test(ua))wl.push('googlePay');wl.push('link','amazonPay');}
+wl.forEach(function(k){h+=XB[k]||''});
 $('exph').innerHTML=h;})();
 function slotRdy(id){var sl=$('s-'+id);if(!sl||sl.dataset.w)return;sl.dataset.w=1;var real=sl.querySelector('.ph+div');sl.style.height=sl.offsetHeight+'px';sl.style.overflow='hidden';sl.classList.add('rdy');var last=-1,same=0,n=0;
  (function chk(){var h=real.offsetHeight;if(Math.abs(h-last)<1)same++;else same=0;last=h;n++;if(same<5&&n<60){setTimeout(chk,50);return}
@@ -163,7 +165,7 @@ if(lines.length)(async function(){
   var se=checkout.createShippingAddressElement();se.on&&se.on('ready',function(){slotRdy('ship')});se.mount('#ship');
   var pe=checkout.createPaymentElement({layout:{type:'accordion',defaultCollapsed:true,radios:'always',spacedAccordionItems:false},wallets:{applePay:'never',googlePay:'never',link:'never'}});pe.on&&pe.on('ready',function(){slotRdy('payel')});pe.mount('#payel');
   try{var ex=checkout.createExpressCheckoutElement({buttonHeight:54,buttonTheme:{applePay:'black',googlePay:'black'},buttonType:{applePay:'plain',googlePay:'plain'},paymentMethods:{applePay:'always',googlePay:'always',link:'auto',amazonPay:'auto',paypal:'auto',klarna:'auto'},layout:{maxColumns:1,maxRows:6}});
-   ex.on('ready',function(ev){var a=ev&&ev.availablePaymentMethods;if(a&&Object.keys(a).some(function(k){return a[k]}))$('exwrap').classList.add('rdy');else $('exwrap').classList.add('gone');slotRdy('express')});
+   ex.on('ready',function(ev){var a=ev&&ev.availablePaymentMethods;try{if(a)localStorage.setItem('mlwal',JSON.stringify(['applePay','googlePay','link','amazonPay'].filter(function(k){return a[k]})))}catch(e){}if(a&&Object.keys(a).some(function(k){return a[k]}))$('exwrap').classList.add('rdy');else $('exwrap').classList.add('gone');slotRdy('express')});
    ex.on('confirm',async function(ev){$('exerr').textContent='';try{await saveSize()}catch(e){$('exerr').textContent=e.message;return}var r=await actions.confirm({expressCheckoutConfirmEvent:ev});if(r&&r.type==='error')$('exerr').textContent=r.error.message});
    ex.mount('#express')}catch(e){}
   var la=await laP;if(la.type!=='success'){if(usedPre){try{var M3=JSON.parse(localStorage.getItem('mlpre2')||'{}');delete M3[PK0];localStorage.setItem('mlpre2',JSON.stringify(M3))}catch(e){}location.reload();return}throw new Error('Could not load checkout');}actions=la.actions;
