@@ -139,7 +139,7 @@ async function applyCode(c){c=(c||'').trim();if(!c||!actions)return;$('err').tex
 async function removeCode(){if(!actions)return;try{await actions.removePromotionCode()}catch(e){}}
 all('[data-apply]').forEach(function(b){b.onclick=function(){applyCode(b.parentNode.querySelector('input').value)}});
 all('[data-codein]').forEach(function(i){i.onkeydown=function(ev){if(ev.key==='Enter')applyCode(i.value)}});
-var sesP=null,usedPre=false;if(lines.length){try{var pc0=JSON.parse(localStorage.getItem('mlpre')||'null');if(pc0&&pc0.k==cart.brown+'-'+cart.black&&Date.now()-pc0.t<20*60e3&&pc0.cs){usedPre=true;sesP=Promise.resolve({ok:true,json:function(){return Promise.resolve({clientSecret:pc0.cs,id:pc0.id})}});}}catch(e){}}
+var sesP=null,usedPre=false;if(lines.length){try{var PK0=cart.brown+'-'+cart.black,pc0=(JSON.parse(localStorage.getItem('mlpre2')||'{}')||{})[PK0];if(pc0&&Date.now()-pc0.t<20*60e3&&pc0.cs){usedPre=true;sesP=Promise.resolve({ok:true,json:function(){return Promise.resolve({clientSecret:pc0.cs,id:pc0.id})}});}}catch(e){}}
 if(lines.length&&!sesP){var src0='';try{src0=localStorage.getItem('adsrc')||''}catch(e){}sesP=fetch(API+'/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({brown:cart.brown,black:cart.black,test:!!window.MLTEST,src:src0})});}
 if(lines.length)(async function(){
  try{
@@ -157,7 +157,7 @@ if(lines.length)(async function(){
    ex.on('ready',function(ev){var a=ev&&ev.availablePaymentMethods;if(a&&Object.keys(a).some(function(k){return a[k]}))$('exwrap').classList.add('rdy');else $('exwrap').classList.add('gone')});
    ex.on('confirm',async function(ev){$('exerr').textContent='';try{await saveSize()}catch(e){$('exerr').textContent=e.message;return}var r=await actions.confirm({expressCheckoutConfirmEvent:ev});if(r&&r.type==='error')$('exerr').textContent=r.error.message});
    ex.mount('#express')}catch(e){}
-  var la=await laP;if(la.type!=='success'){if(usedPre){try{localStorage.removeItem('mlpre')}catch(e){}location.reload();return}throw new Error('Could not load checkout');}actions=la.actions;
+  var la=await laP;if(la.type!=='success'){if(usedPre){try{var M3=JSON.parse(localStorage.getItem('mlpre2')||'{}');delete M3[PK0];localStorage.setItem('mlpre2',JSON.stringify(M3))}catch(e){}location.reload();return}throw new Error('Could not load checkout');}actions=la.actions;
   if(promo)applyCode(promo);
   setPay();
  }catch(e){$('err').textContent=e.message}
