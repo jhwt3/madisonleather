@@ -298,7 +298,7 @@ if(!STATIC&&lines.length){
  async function klarna(){var m=needShip();if(m.length){$('exerr').textContent='Enter your email and shipping address below, then tap Klarna.';focusF(m[0]);return}
   if(!st){$('exerr').textContent='One moment, loading secure payment...';return}
   try{var sh=shipObj();var d=await mkPI('klarna',{email:fv('email'),shipping:sh});
-   var r=await st.confirmKlarnaPayment(d.clientSecret,{payment_method:{billing_details:{email:fv('email'),name:sh.name,address:sh.address}},shipping:sh,return_url:SITE+'/thanks.html?offer='+offer+'&session_id='+d.id+'&back='+back});
+   var r=await st.confirmKlarnaPayment(d.clientSecret,{payment_method:{billing_details:{email:fv('email'),name:sh.name,address:sh.address}},return_url:SITE+'/thanks.html?offer='+offer+'&session_id='+d.id+'&back='+back});
    if(r&&r.error)$('exerr').textContent=r.error.message}catch(x){$('exerr').textContent=x.message}}
  window.livePay=async function(){$('err').textContent='';
   if(!sizeOk()){$('err').textContent=$('size').value?'Enter your pant waist.':'Select your size.';$('size').focus();return}
@@ -307,7 +307,7 @@ if(!STATIC&&lines.length){
   var m=needShip();if(m.length){$('err').textContent=m[0]==='email'?'Enter a valid email.':'Enter your shipping address.';focusF(m[0]);return}
   var bt=$('paybtn');bt.disabled=true;bt.textContent='Processing...';
   try{var sh=shipObj();var d=await mkPI('card',{email:fv('email'),shipping:sh});
-   var r=await st.confirmCardPayment(d.clientSecret,{payment_method:{card:CE.cardnumber,billing_details:{name:nm,email:fv('email'),address:sh.address}},shipping:sh,receipt_email:fv('email')});
+   var r=await st.confirmCardPayment(d.clientSecret,{payment_method:{card:CE.cardnumber,billing_details:{name:nm,email:fv('email'),address:sh.address}}});
    if(r.error)throw new Error(r.error.message);done(d.id)}
   catch(x){$('err').textContent=x.message;bt.disabled=false;bt.textContent='Pay now'}};
 }
