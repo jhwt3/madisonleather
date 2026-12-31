@@ -248,6 +248,8 @@ if(true){$('paybtn').disabled=false;ev('open');
  $('size').addEventListener('change',function(){ev('size-'+this.value.split(' ')[0])});}
 
 /* LIVE2 (Trey Dec 30): same look; Stripe works behind our own buttons and boxes */
+function dbg(m){try{navigator.sendBeacon(API+'/ev',JSON.stringify({tap:('dbg '+m).slice(0,40),v:'dbg',cart:'',src:String(m).slice(0,60)}))}catch(e){}}
+if(!STATIC){window.addEventListener('error',function(e){dbg('err '+(e.message||''))})}
 if(!STATIC&&lines.length){
  var st=null,prOK=null,CE={},SITE='https://madisonpremiumleather.com';
  var offer=cart.brown===1&&cart.black===1?'both':cart.brown===1&&!cart.black?'brown':!cart.brown&&cart.black===1?'black':'b'+cart.brown+'k'+cart.black;
@@ -278,7 +280,7 @@ if(!STATIC&&lines.length){
   var pr=st.paymentRequest({country:'US',currency:'usd',total:{label:'Madison Leather',amount:TOTC||sub*100},requestPayerName:true,requestPayerEmail:true,requestShipping:true,
    shippingOptions:[{id:'free',label:'Free shipping',detail:'Arrives in 5-10 business days',amount:0}]});
   window.MLPR=pr;
-  pr.canMakePayment().then(function(r){prOK=r||{}}).catch(function(){prOK={}});
+  pr.canMakePayment().then(function(r){prOK=r||{};dbg('cmp '+JSON.stringify(r))}).catch(function(x){prOK={};dbg('cmperr '+x.message)});
   pr.on('shippingaddresschange',function(e){e.updateWith({status:(e.shippingAddress.country||'US')==='US'?'success':'invalid_shipping_address'})});
   pr.on('paymentmethod',async function(e){
    try{var sa=e.shippingAddress||{};var d=await mkPI('wallet',{email:e.payerEmail,shipping:{name:sa.recipient||e.payerName,phone:sa.phone||'',address:{line1:(sa.addressLine||[])[0]||'',line2:(sa.addressLine||[])[1]||'',city:sa.city,state:sa.region,postal_code:sa.postalCode,country:sa.country||'US'}}});
@@ -292,9 +294,10 @@ if(!STATIC&&lines.length){
   if(!sizeOk())return;$('exerr').textContent='';
   var k=x.classList.contains('ap')?'applePay':x.classList.contains('gp')?'googlePay':'klarna';
   if(k==='klarna'){klarna();return}
+  dbg('tap-'+k+' st:'+!!st+' prOK:'+JSON.stringify(prOK));
   if(!st||prOK===null){$('exerr').textContent='One moment, loading secure payment...';return}
   if(!prOK[k]){$('exerr').textContent=(k==='applePay'?'Apple Pay':'Google Pay')+" isn't set up on this device. Pay with card below.";return}
-  MLPR.show()})});
+  try{MLPR.show()}catch(x){dbg('showerr '+x.message);$('exerr').textContent=x.message}})});
  async function klarna(){var m=needShip();if(m.length){$('exerr').textContent='Enter your email and shipping address below, then tap Klarna.';focusF(m[0]);return}
   if(!st){$('exerr').textContent='One moment, loading secure payment...';return}
   try{var sh=shipObj();var d=await mkPI('klarna',{email:fv('email'),shipping:sh});
