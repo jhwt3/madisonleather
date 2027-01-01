@@ -188,7 +188,9 @@ function totals(subC,discC,totC,code){$('sub').textContent=money(subC/100);
  all('[data-rm]').forEach(function(b){b.onclick=function(){totals(sub*100,0,sub*100);ev('removecode')}});}
 var STATIC=false;var TOTC=0;
 $('dcapply').onclick=function(){var c=$('dcin').value.trim().toUpperCase();$('dcerr').textContent='';if(!c)return;ev('applycode');
- if(c==='MADISON40'&&sub){var o=Math.min(40,sub)*100;totals(sub*100,o,sub*100-o,c);$('dcin').value=''}else $('dcerr').textContent='Enter a valid discount code';};
+ if(c==='MADISON40'&&sub){var o=Math.min(40,sub)*100;totals(sub*100,o,sub*100-o,c);$('dcin').value=''}
+ else if(!STATIC&&sub){fetch(API+'/code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c})}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.pct){var t=Math.max(50,Math.round(sub*100*(100-d.pct)/100)),o=sub*100-t;totals(sub*100,o,t,c);$('dcin').value=''}else $('dcerr').textContent='Enter a valid discount code'}).catch(function(){$('dcerr').textContent='Enter a valid discount code'})}
+ else $('dcerr').textContent='Enter a valid discount code';};
 $('dctog').onclick=function(){$('dcode_').classList.add('open');this.style.display='none';$('dcin').focus();ev('addcode')};
 $('dcin').onkeydown=function(e){if(e.key==='Enter')$('dcapply').onclick()};
 if(promo&&sub){var o0=Math.min(40,sub)*100;totals(sub*100,o0,sub*100-o0,promo.toUpperCase());}else totals(sub*100,0,sub*100);
