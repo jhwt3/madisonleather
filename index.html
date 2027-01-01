@@ -156,10 +156,7 @@ footer{margin-bottom:0}body.pp footer{padding-bottom:90px}
 .shdr .back{font:500 14px 'Inter',sans-serif;color:#111;text-decoration:none;width:60px}.shdr .sp{width:60px}
 body.pp .bagb{position:absolute;top:44px;box-shadow:none;background:none}
 body:not(.pp) .bagb{position:absolute}
-.shdr{position:sticky;top:0;z-index:20}
-body .shdr .bagb{position:absolute!important;top:10px!important;right:12px;width:40px!important;height:40px!important}
-body .shdr .bagb{background:#111!important;box-shadow:0 2px 8px rgba(0,0,0,.25)!important;border:0!important}body .shdr .bagb svg,body .shdr .bagb svg *{stroke:#fff!important}
-.stbar{position:fixed;left:0;right:0;top:0;transform:translateY(-101%);transition:transform .2s ease;will-change:transform}.stbar.on{transform:none}
+body .bagb.stuck{position:fixed;top:10px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 #catalog{scroll-margin-top:10px}
 #catalog h2.ch{font:700 32px/1 'Oswald',sans-serif;text-transform:uppercase;text-align:left;margin:10px 0 18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px}
@@ -235,7 +232,7 @@ function render(){try{localStorage.setItem('mlcart2',JSON.stringify(cart));}catc
 function kl(nm,pr){try{var em=localStorage.getItem('mlem');if(!em||window.MLTEST)return;fetch('https://a.klaviyo.com/client/events?company_id=XYvaqi',{method:'POST',headers:{'content-type':'application/vnd.api+json','revision':'2024-10-15'},body:JSON.stringify({data:{type:'event',attributes:{properties:pr,value:pr.$value,metric:{data:{type:'metric',attributes:{name:nm}}},profile:{data:{type:'profile',attributes:{email:em}}}}}})});}catch(e){}}
 function add(v){(v==PAIR?COL:[v]).forEach(function(x){cart[x]=Math.min(MAX,n(x)+1);});fbq('track','AddToCart',{content_name:v,value:D[v].price,currency:'USD'});render();kl('Added to Cart',{$value:D[v].price,ItemName:D[v].title,ImageURL:'https://madisonpremiumleather.com/'+(D[v].gal&&D[v].gal[0]||''),CartURL:'https://madisonpremiumleather.com/?promo=1&utm_content=abandon'});}  /* Trey Dec 27: abandoned-cart email (Klaviyo), only for popup signups */
 function open(){document.body.classList.add('cart-open');}function close(){document.body.classList.remove('cart-open');}
-$('bagb').onclick=open;(function(){var B=$('bagb'),H=document.querySelector('.shdr');if(H){H.appendChild(B);return}var S=document.createElement('div');S.className='shdr stbar';var w=document.querySelector('.wm2');S.innerHTML='<span class="sp"></span><a class="logo" href="./"></a><span class="sp"></span>';S.querySelector('.logo').textContent=w?w.textContent.trim():'Home';document.body.appendChild(S);var home=B.parentNode,nx=B.nextSibling,on=false;function f(){var v=window.pageYOffset>=88;if(v===on)return;on=v;S.classList.toggle('on',v);if(v)S.appendChild(B);else home.insertBefore(B,nx)}window.addEventListener('scroll',f,{passive:true});f()})();$('cx').onclick=close;$('ov').onclick=close;
+$('bagb').onclick=open;(function(){var B=$('bagb');function f(){B.classList.toggle('stuck',window.pageYOffset>=34)}window.addEventListener('scroll',f,{passive:true});f()})();$('cx').onclick=close;$('ov').onclick=close;
 function go(a){return function(ev){if(!a.dataset.offer){ev.preventDefault();return;}fbq('track','InitiateCheckout',{content_name:a.dataset.offer,value:parseFloat(a.dataset.value),currency:'USD'});};}
 $('ck').addEventListener('click',go($('ck')));
 [].forEach.call(document.querySelectorAll('.gadd'),function(b){b.onclick=function(ev){ev.preventDefault();ev.stopPropagation();add(b.dataset.k);open();};});
