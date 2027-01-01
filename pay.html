@@ -276,7 +276,7 @@ if(!STATIC&&lines.length){
   var b=Object.assign({brown:cart.brown,black:cart.black,promo:curCode||'',size:$('size').value,waist:$('waist').value,sizes:sizesStr(),method:method,test:!!window.MLTEST,src:src},extra||{});
   var r=await fetch(API+'/pi',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});var d=await r.json();if(!r.ok)throw new Error(d.error||'Something went wrong');
   if(d.amount!==TOTC)totals(d.subtotal,d.discount,d.amount,d.promo||'');return d}
- function done(id){location.href='thanks.html?offer='+offer+'&session_id='+id}
+ function done(id){location.href='thanks.html?offer='+offer+'&session_id='+id+'&amt='+(TOTC/100)}
  (async function(){
   await new Promise(function(r){var s=document.createElement('script');s.src='https://js.stripe.com/v3';s.async=true;s.onload=r;document.head.appendChild(s)});
   st=Stripe(PK);
@@ -320,7 +320,7 @@ if(!STATIC&&lines.length){
    var h=$('shiph');window.scrollTo({top:h.getBoundingClientRect().top+window.pageYOffset-16,behavior:'smooth'});return}
   if(!st){$('exerr').textContent='One moment, loading secure payment...';return}
   try{var sh=shipObj();var d=await mkPI('klarna',{email:fv('email'),shipping:sh});
-   var r=await st.confirmKlarnaPayment(d.clientSecret,{payment_method:{billing_details:{email:fv('email'),name:sh.name,address:sh.address}},return_url:SITE+'/thanks.html?offer='+offer+'&session_id='+d.id+'&back='+back});
+   var r=await st.confirmKlarnaPayment(d.clientSecret,{payment_method:{billing_details:{email:fv('email'),name:sh.name,address:sh.address}},return_url:SITE+'/thanks.html?offer='+offer+'&session_id='+d.id+'&amt='+(d.amount/100)+'&back='+back});
    if(r&&r.error)$(document.body.classList.contains('klmode')?'err':'exerr').textContent=r.error.message}catch(x){$(document.body.classList.contains('klmode')?'err':'exerr').textContent=x.message}}
  window.livePay=async function(){$('err').textContent='';
   if(document.body.classList.contains('klmode')){var km=needShip();if(km.length){markMiss(km);$('err').textContent=km[0]==='email'?'Enter a valid email.':'Enter your shipping address.';focusF(km[0]);return}$('paybtn').textContent='Opening Klarna...';$('paybtn').disabled=true;try{await klarna()}finally{$('paybtn').disabled=false;$('paybtn').textContent='Continue with Klarna'}return}
